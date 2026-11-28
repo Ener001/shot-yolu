@@ -90,6 +90,87 @@ aside{display:flex;flex-direction:column;gap:14px}
 .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #0001;gap:10px}
 #mod .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 #mod .btns button{flex:1 1 160px;background:var(--tink);color:#fff}
+/* ===== görsel yenileme ===== */
+header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#082419,#0d3a2b 60%,#123f2f);box-shadow:0 4px 18px #0006;border-bottom:0}
+.logo{font-size:24px;letter-spacing:.5px}.logo svg{width:32px;height:36px;filter:drop-shadow(0 3px 4px #0007)}
+.codechip{display:flex;align-items:center;gap:8px;font-size:18px;padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 #c9bd9f}
+.codechip small{font:800 10px Rubik;letter-spacing:.6px;opacity:.6}
+.hbtn{border-radius:999px;padding:0 16px}.hbtn:hover{background:#ffffff14}
+#lobby{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-width:1180px}
+.join{background:linear-gradient(160deg,#145a41,#0a2c21);border:1px solid #ffffff22;box-shadow:0 18px 40px #0007}
+.join h1{font-size:clamp(34px,4.4vw,54px);text-shadow:0 4px 0 #0005}
+.qr{box-shadow:0 0 0 6px #ffffff18,0 14px 30px #0008}
+.bigcode{text-shadow:0 5px 0 #0006}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;text-align:left;width:100%;max-width:360px}
+.steps li{display:flex;gap:10px;align-items:center;background:#ffffff10;border-radius:12px;padding:8px 12px;font-size:14px}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yel);color:var(--tink);display:grid;place-items:center;font-size:14px}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lhead h2{margin:0;font:22px "Rubik Mono One"}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{position:relative;display:flex;align-items:center;gap:10px;background:#ffffff12;border:2px solid #ffffff14;border-radius:16px;padding:12px;animation:pop .35s}
+.pc .tok{width:46px;height:46px;font-size:18px;border-width:3px}
+.pc .nm2{font-weight:800;overflow-wrap:anywhere;line-height:1.15}
+.pc .st{font-size:11px;color:var(--mut)}
+.pc .x{position:absolute;top:4px;right:4px;min-height:24px;width:24px;padding:0;border-radius:50%;font-size:14px;line-height:1;background:#0005;color:#fff}
+.pc.ph{border-style:dashed;background:transparent;color:var(--mut);justify-content:center;min-height:74px;font-size:13px;animation:none}
+.setgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:900px){.setgrid{grid-template-columns:minmax(0,1fr)}}
+.setgrid .opts{grid-template-columns:minmax(0,1fr)}
+.opt{border-radius:14px;transition:transform .1s}.opt:hover{transform:translateY(-1px)}
+#startBtn{background:linear-gradient(180deg,#ff4b50,#c8161b);box-shadow:0 6px 0 #8a0f12,0 14px 30px #e3262b55;border-radius:16px;font:20px "Rubik Mono One";letter-spacing:.5px}
+#startBtn:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #8a0f12}
+#startBtn:disabled{background:#ffffff1c;box-shadow:none;font:600 17px Rubik}
+#board{background:linear-gradient(145deg,#efe2c4,#d9c7a0);padding:6px;border-radius:20px;box-shadow:0 0 0 6px #0b2e22,0 0 0 8px #c9a75a,0 24px 50px #000a}
+.tile{border-radius:5px}
+.tile .ic{display:block;width:clamp(12px,1.05vw,18px);height:clamp(12px,1.05vw,18px);margin:0 auto 2px;color:var(--c);flex:none}
+.tile .ic.star{color:#d39b00}
+.tile.cor .ic,.tile.spicy .ic{color:#fff}
+.tile.cor .ic{width:clamp(18px,1.8vw,30px);height:clamp(18px,1.8vw,30px);margin-bottom:4px}
+.tile.bar .ic{width:12px;height:12px;margin:1px auto 1px}
+.tile.hot{animation:hotp 1s ease-in-out infinite}
+@keyframes hotp{50%{box-shadow:0 0 0 5px var(--yel),0 8px 18px #0009}}
+#center{background:radial-gradient(circle at 50% 40%,#1c6a4c,#0b2e22 75%);border-radius:10px;box-shadow:inset 0 0 40px #0008}
+.turncard{width:min(520px,100%);background:#00000050;border:1px solid #ffffff22;border-radius:24px;padding:18px 22px;box-shadow:0 14px 40px #0007;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bigtok{position:relative;width:76px;height:76px;display:grid;place-items:center}
+.bigtok::before{content:"";position:absolute;inset:0;border-radius:50%;border:4px solid var(--pc);opacity:.6;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:.8}to{transform:scale(1.25);opacity:0}}
+.bigtok .tok{width:64px;height:64px;font-size:26px;border-width:4px}
+.who{text-shadow:0 3px 0 #0006}
+.pcard{width:min(500px,100%);background:var(--tile);color:var(--tink);border-radius:20px;overflow:hidden;box-shadow:0 16px 40px #0009;animation:pop .3s;text-align:center}
+.pcard .ph{background:var(--pc);color:#fff;font:clamp(18px,2vw,26px)/1.1 "Rubik Mono One";padding:14px 16px}
+.pcard .pb{padding:16px 18px 6px;font-size:clamp(16px,1.5vw,21px);font-weight:600;white-space:pre-line}
+.pcard .pf{padding:6px 16px 14px;font-size:13px;color:#6a6253}
+.pcard .popts{padding:0 14px 14px}
+.pcard .popts button{background:#1d1a16;color:#fff;border-radius:999px;min-height:36px;padding:0 14px}
+.waitline{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mut)}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 1px;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.lapbar{width:100%;max-width:320px;height:8px;background:#ffffff18;border-radius:99px;overflow:hidden}
+.lapbar i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),#ff8a3d);border-radius:99px;transition:width .4s}
+.tabs button{border-radius:999px}
+.sb{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin:2px 0}
+.sb.cur{background:#ffc93c1f;outline:2px solid #ffc93c66}
+.sb .rk{width:22px;text-align:center;font:14px "Rubik Mono One";color:var(--mut)}
+.sb:nth-child(1) .rk{color:#ffd54a}.sb:nth-child(2) .rk{color:#d6dde3}.sb:nth-child(3) .rk{color:#e09b62}
+.sb .tok{width:32px;height:32px;font-size:13px;border-width:3px}
+.sb .info{flex:1;min-width:0}.sb .nm{font-weight:700;overflow-wrap:anywhere}
+.sb .meter{height:6px;background:#ffffff14;border-radius:99px;margin-top:4px;overflow:hidden}
+.sb .meter i{display:block;height:100%;background:var(--red);border-radius:99px}
+.sb .sc{font:16px "Rubik Mono One";white-space:nowrap}
+.sb button{min-height:30px;padding:0 9px;font-size:12px;border-radius:999px}
+#toasts{position:fixed;top:76px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:45;pointer-events:none;width:min(320px,80vw)}
+.toast{background:var(--tile);color:var(--tink);padding:10px 14px;border-radius:14px;border-left:6px solid var(--tc,#ffc93c);box-shadow:0 10px 24px #0008;font-weight:600;font-size:14px;animation:tin .3s ease-out,tout .4s ease-in 3.6s forwards}
+@keyframes tin{from{transform:translateX(30px);opacity:0}}
+@keyframes tout{to{transform:translateX(30px);opacity:0}}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.trophy{width:72px;height:72px;margin:0 auto 6px;display:block}
+#mod{text-align:center}#mod .row{text-align:left}
+#mod .row .tok{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.awards{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.awards span{background:#1d1a160f;border-radius:12px;padding:8px 10px;font-size:13px}
+.awards b{display:block;font-size:15px}
 </style>
 </head>
 <body>
@@ -104,19 +185,20 @@ aside{display:flex;flex-direction:column;gap:14px}
 <section id="lobby" class="hidden">
   <div class="card join">
     <h1>Shot <span>Yolu</span></h1>
-    <div class="small">Telefonunla QR kodu okut ya da adrese girip kodu yaz</div>
     <div class="qr"><img id="qr" alt="Katılma QR kodu"></div>
     <div class="url" id="url"></div>
     <div class="small">Oda kodu</div>
     <div class="bigcode" id="code">····</div>
+    <ol class="steps"><li><b>1</b>Telefon kamerasıyla QR kodu okut</li><li><b>2</b>İsmini yaz, piyonunu ya da fotoğrafını seç</li><li><b>3</b>Herkes gelince "Oyunu başlat"a bas</li></ol>
   </div>
   <div class="card">
-    <div class="lbl">Oyuncular <span id="pc"></span></div>
-    <div id="lplayers"></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn-ghost" id="botBtn">+ Bot ekle (test)</button><span class="small">Botlar kendi zarını atar ve seçimlerini kendisi yapar. Tek başına denemek için birkaç bot ekleyip başlat.</span></div>
-    <div class="lbl">Seviye</div><div class="opts" id="lvl"></div>
-    <div class="lbl">Oyun süresi</div><div class="opts" id="laps"></div>
-    <div class="lbl">Tahta</div><div class="opts" id="brd"></div>
+    <div class="lhead"><h2>Oyuncular <span class="small" id="pc"></span></h2><button class="btn-ghost" id="botBtn" title="Botlar kendi zarını atar ve seçimlerini kendisi yapar">+ Bot ekle (test)</button></div>
+    <div class="pgrid" id="lplayers"></div>
+    <div class="setgrid">
+      <div><div class="lbl">Seviye</div><div class="opts" id="lvl"></div></div>
+      <div><div class="lbl">Oyun süresi</div><div class="opts" id="laps"></div></div>
+      <div><div class="lbl">Tahta</div><div class="opts" id="brd"></div></div>
+    </div>
     <button class="btn-red" id="startBtn" disabled>En az 2 oyuncu lazım</button>
     <p class="small" style="margin-top:12px">Yanınızda kova bulundurun, içtiyseniz bisiklet kullanmayın.</p>
   </div>
@@ -148,7 +230,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   <aside>
     <div class="tabs"><button class="on" data-tab="play">Oyun</button><button data-tab="guide">Kareler ne demek?</button></div>
     <div class="card hidden" id="guideCard"><h3>Kareler</h3><div class="small" style="margin-bottom:8px">Tahtadaki bir kareye tıklarsan burada açıklaması işaretlenir.</div><div class="guide" id="guide"></div></div>
-    <div class="card tabplay"><h3>Oyuncular</h3><div id="players"></div><div class="small" style="margin-top:6px">Kural bozanı +1 ile cezalandırın.</div></div>
+    <div class="card tabplay"><h3>Skor tablosu</h3><div id="players"></div><div class="small" style="margin-top:6px">Kural bozanı +1 ile cezalandırın.</div></div>
     <div class="card rules tabplay"><h3>Masa kuralları</h3><div id="rules"></div></div>
     <div class="card log tabplay"><h3>Son olaylar</h3><ul id="log"></ul></div>
     <div class="card joinmini tabplay"><img id="qr2" alt=""><div><div class="small">Sonradan katılmak için</div><b id="url2"></b><div class="small">Kod: <b id="code2"></b></div></div></div>
@@ -156,6 +238,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 </main>
 
 <div id="ov"><div id="mod"></div></div>
+<div id="toasts"></div>
 
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -172,6 +255,10 @@ const dice=(v,cls='')=>`<div class="dice ${cls}">${[...Array(9)].map((_,i)=>`<i 
 const N=15,E=N-1;
 function cell(i){if(i<=E)return[1,i+1];if(i<=2*E)return[i-E+1,N];if(i<=3*E)return[N,N-(i-2*E)];return[N-(i-3*E),1]}
 const side=i=>i%E===0?'c':i<E?'t':i<2*E?'r':i<3*E?'b':'l';
+const ICO={drink:'<path d="M5 3h14l-1.6 17.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="currentColor"/>',safe:'<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="currentColor"/>',water:'<path d="M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z" fill="currentColor"/>',qcard:'<rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="currentColor"/><path d="M9.6 9.3A2.5 2.5 0 1 1 13 11.6c-.8.4-1 1-1 1.8M12 16.6v.3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',mini:'<rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><g fill="#fff"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="16" r="1.7"/><circle cx="12" cy="12" r="1.7"/></g>',move:'<path d="M4 12h13M12 6l6 6-6 6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',moveL:'<path d="M20 12H7M12 6l-6 6 6 6" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/>',flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/>',house:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',flag:'<path d="M5 21V3M5 4h12l-2.5 4L17 12H5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',jail:'<rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 3v18M12 3v18M15.5 3v18" stroke="currentColor" stroke-width="2.2"/>'};
+const CATK={shot:'drink',shot2:'drink',target:'drink',all:'drink',fall:'drink',selfie:'drink',park:'drink',safe:'safe',water:'water',truth:'qcard',dare:'qcard',tod:'qcard',custom:'qcard',rule:'qcard',reflex:'qcard',coin:'mini',tkm:'mini',bomb:'mini',duel:'mini',portal:'move',swap:'move',back:'moveL',slide:'moveL',accent:'star',buddy:'star',shield:'star',skip:'star',spicy:'flame',bar:'house',START:'flag',jail:'jail',gojail:'jail'};
+const ic=k=>{const c=CATK[k];return c?`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICO[c]}</svg>`:''};
+const TROPHY='<svg class="trophy" viewBox="0 0 64 64"><path d="M18 6h28v14a14 14 0 0 1-28 0z" fill="#ffc93c"/><path d="M18 10H8v4a10 10 0 0 0 10 10M46 10h10v4a10 10 0 0 1-10 10" stroke="#ffc93c" stroke-width="4" fill="none"/><rect x="28" y="33" width="8" height="12" fill="#e0a800"/><rect x="18" y="45" width="28" height="8" rx="2" fill="#7a5300"/></svg>';
 
 /* ses */
 function beep(f=440,d=.08,type='square',vol=.06){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d+.02)}catch(e){}}
@@ -197,10 +284,10 @@ function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt ${S.sett
 function renderLobby(){
  $('#code').textContent=S.code;
  $('#pc').textContent=`(${S.players.length}/10)`;
- $('#lplayers').innerHTML=S.players.length?S.players.map((p,i)=>`<div class="pl">${tokHTML(p)}<span class="nm">${esc(p.name)}${p.bot?' <span class="badge">BOT</span>':''}${p.connected?'':' <span class="badge off">BAĞLANTI YOK</span>'}</span><button data-kick="${i}" aria-label="Çıkar">Çıkar</button></div>`).join(''):'<div class="empty">Henüz kimse yok. Telefonlarınızdan katılın.</div>';
- $('#lplayers').onclick=e=>{const k=e.target.dataset.kick;if(k!=null)sock.emit('host:kick',+k)};
+ $('#lplayers').innerHTML=S.players.map((p,i)=>`<div class="pc">${tokHTML(p)}<div><div class="nm2">${esc(p.name)}</div><div class="st">${p.bot?'Bot · test':p.connected?'Hazır':'Bağlantı yok'}</div></div><button class="x" data-kick="${i}" aria-label="${esc(p.name)} çıkar">×</button></div>`).join('')+Array.from({length:Math.max(0,4-S.players.length)},()=>'<div class="pc ph">Oyuncu bekleniyor<span class="dots"><i></i><i></i><i></i></span></div>').join('');
+ $('#lplayers').onclick=e=>{const k=e.target.closest('[data-kick]')?.dataset.kick;if(k!=null)sock.emit('host:kick',+k)};
  opts($('#lvl'),LEVELS,'lvl');opts($('#laps'),LAPS,'laps');opts($('#brd'),BRDS,'brd');
- const ok=S.players.length>=2;$('#startBtn').disabled=!ok;$('#startBtn').textContent=ok?'Oyunu başlat':'En az 2 oyuncu lazım';
+ const ok=S.players.length>=2;$('#startBtn').disabled=!ok;$('#startBtn').textContent=ok?`Oyunu başlat (${S.players.length} kişi)`:'En az 2 oyuncu lazım';
 }
 $('#startBtn').onclick=()=>sock.emit('host:start');
 $('#botBtn').onclick=()=>sock.emit('host:addBot');
@@ -212,15 +299,15 @@ function renderBoard(){
  b.innerHTML=S.board.map((t,i)=>{
   const [r,c]=cell(i),pos=`grid-row:${r};grid-column:${c}`,hot=cur&&cur.pos===i?'hot':'';
   const toks=S.players.map(p=>p.pos===i?tokHTML(p):'').join('');
-  if(t.kind==='cor')return `<div class="tile cor ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="l">${esc(t.label)}</span><span class="sub">${esc(t.sub)}</span><div class="toks">${toks}</div></div>`;
-  if(t.kind==='bar'){const o=t.owner!=null?S.players[t.owner]:null;return `<div class="tile bar ${hot}" data-k="bar" style="${pos};--c:${esc(t.color)}"><div class="band">MEKAN</div><span class="l">${esc(t.label)}</span>${o?`<span class="own" style="background:${esc(o.color)}">${esc(o.name)}</span>`:'<span class="own" style="background:#0003">Satılık</span>'}<div class="toks">${toks}</div></div>`}
-  return `<div class="tile s-${side(i)} ${t.k==='spicy'?'spicy':''} ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span><span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
+  if(t.kind==='cor')return `<div class="tile cor ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}">${ic(t.k)}<span class="l">${esc(t.label)}</span><span class="sub">${esc(t.sub)}</span><div class="toks">${toks}</div></div>`;
+  if(t.kind==='bar'){const o=t.owner!=null?S.players[t.owner]:null;return `<div class="tile bar ${hot}" data-k="bar" style="${pos};--c:${esc(t.color)}"><div class="band">MEKAN</div>${ic('bar')}<span class="l">${esc(t.label)}</span>${o?`<span class="own" style="background:${esc(o.color)}">${esc(o.name)}</span>`:'<span class="own" style="background:#0003">Satılık</span>'}<div class="toks">${toks}</div></div>`}
+  return `<div class="tile s-${side(i)} ${t.k==='spicy'?'spicy':''} ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span>${ic(t.k)}<span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
  b.appendChild(center);
 }
 function renderCenter(){
  const cur=S.players[S.turn]||{name:'',color:'#fff'},tb=$('#tb'),pr=S.prompt,ef=S.effect;
  if(S.rollId!==lastRoll){lastRoll=S.rollId;rolling=true;setTimeout(()=>{rolling=false;S&&renderCenter()},1950);const spin=()=>{if(rolling&&S){renderCenter();setTimeout(spin,120)}};setTimeout(spin,120)}
- let h=`<div class="small">Sıra</div><div class="who" style="color:${esc(cur.color)}">${esc(cur.name)}</div>`;
+ let h=`<div class="turncard" style="--pc:${esc(cur.color)}"><div class="bigtok">${tokHTML(cur)}</div><div class="small">Sıra</div><div class="who" style="color:${esc(cur.color)}">${esc(cur.name)}</div>`;
  if(ef&&ef.type==='bomb'){h+=`<div class="ptitle">Bomba tıkırdıyor</div><div class="ptext pulse">${esc(ef.cat)}</div><div class="pwait">Örnek söyle, bardağı sağa ver!</div>`;startTick()}
  else{stopTick();
   if(ef&&ef.type==='boom')h+=`<div class="boom">BOOM</div>`;
@@ -228,12 +315,14 @@ function renderCenter(){
   else if(ef&&ef.type==='duel')h+=`<div class="duel"><div><b>${esc(ef.an)}</b>${dice(ef.a)}</div><div><b>${esc(ef.bn)}</b>${dice(ef.b)}</div></div>`;
   else if(!pr)h+=dice(rolling?1+Math.floor(Math.random()*6):S.dice,rolling?'roll':'');
   if(pr){const to=S.players[pr.to];
-   h+=`<div class="ptitle" style="color:${esc(pr.color)}">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="pwait">${to?(to.bot?`${esc(to.name)} düşünüyor...`:`${esc(to.name)} telefonundan seçiyor`):'Seçim bekleniyor'}${to&&!to.connected?' (bağlantısı yok, buradan seçebilirsiniz)':''}</div>`;
-   h+=`<div class="popts">${pr.input?`<button data-txt="1">Rastgele kural</button>`:pr.options.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
-  }else if(!S.busy&&!ef){h+=`<div class="pwait">${cur.bot?`${esc(cur.name)} zar atmak üzere...`:cur.connected?`${esc(cur.name)}, telefonundan zarı at`:`${esc(cur.name)} bağlı değil`}</div>`;
+   h+=`</div><div class="pcard" style="--pc:${esc(pr.color==='#ffc93c'?'#c99600':pr.color)}"><div class="ph">${esc(pr.title)}</div><div class="pb">${esc(pr.text)}</div><div class="pf">${to?(to.bot?`${esc(to.name)} düşünüyor`:`${esc(to.name)} telefonundan seçiyor`):'Seçim bekleniyor'} <span class="dots"><i></i><i></i><i></i></span>${to&&!to.connected?'<br>Bağlantısı yok, buradan seçebilirsiniz':''}</div>`;
+   h+=`<div class="popts">${pr.input?`<button data-txt="1">Rastgele kural</button>`:pr.options.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  }else if(!S.busy&&!ef){h+=`<div class="waitline">${cur.bot?`${esc(cur.name)} zar atmak üzere`:cur.connected?`${esc(cur.name)}, telefonundan zarı at`:`${esc(cur.name)} bağlı değil`} <span class="dots"><i></i><i></i><i></i></span></div>`;
    if(!cur.connected)h+=`<button class="btn-red" id="hostRoll">Buradan at</button>`}
  }
- h+=`<div class="lap">${S.settings.laps?`Hedef: ${S.settings.laps} tur · ${esc(cur.name)}: ${cur.laps}/${S.settings.laps}`:`Sınırsız oyun · ${esc(cur.name)}: ${cur.laps} tur`}</div>`;
+ const prog=S.settings.laps?Math.min(1,(cur.laps+cur.pos/56)/S.settings.laps):0;
+ h+=`<div class="lap">${S.settings.laps?`Hedef: ${S.settings.laps} tur · ${esc(cur.name)}: ${cur.laps}/${S.settings.laps}`:`Sınırsız oyun · ${esc(cur.name)}: ${cur.laps} tur`}</div>${S.settings.laps?`<div class="lapbar"><i style="width:${Math.round(prog*100)}%"></i></div>`:''}`;
+ if(!pr)h+='</div>';
  tb.innerHTML=h;
  if(ef&&ef.type==='coin'){window._coinT=window._coinT||{};if(!window._coinT[ef.id]){window._coinT[ef.id]=Date.now();setTimeout(()=>{const c=document.querySelector(`.coin[data-id="${ef.id}"]`);if(c)c.textContent=c.dataset.res},2800)}}
 }
@@ -246,17 +335,23 @@ $('#tb').addEventListener('click',e=>{
 function startTick(){if(tickT)return;let d=600;const t=()=>{beep(1000,.03);d=Math.max(140,d*.96);tickT=setTimeout(t,d)};t()}
 function stopTick(){if(tickT){clearTimeout(tickT);tickT=null}}
 function renderSide(){
- $('#players').innerHTML=S.players.map((p,i)=>{
+ const mx=Math.max(1,...S.players.map(p=>p.shots));
+ $('#players').innerHTML=S.players.map((p,i)=>({p,i})).sort((a,b)=>b.p.shots-a.p.shots).map(({p,i},r)=>{
   const bd=[p.bot?'BOT':'',p.connected?'':'BAĞLANTI YOK',p.shield?'KALKAN':'',p.skip?'PAS':'',p.accent?'AKSAN '+p.accent:'',p.buddy!=null&&S.players[p.buddy]?'EŞ: '+S.players[p.buddy].name:'',p.bars?p.bars+' MEKAN':''].filter(Boolean).map(x=>`<span class="badge ${x==='BAĞLANTI YOK'?'off':''}">${esc(x)}</span>`).join('');
-  return `<div class="pl ${i===S.turn?'cur':''}">${tokHTML(p)}<div class="nm">${esc(p.name)}<div>${bd}</div></div><span class="sc">${p.shots} ${esc(S.unit)}</span><button data-pen="${i}" aria-label="Ceza">+1</button></div>`}).join('');
+  return `<div class="sb ${i===S.turn?'cur':''}"><span class="rk">${r+1}</span>${tokHTML(p)}<div class="info"><div class="nm">${esc(p.name)}</div><div>${bd}</div><div class="meter"><i style="width:${Math.round(p.shots/mx*100)}%"></i></div></div><span class="sc">${p.shots}</span><button data-pen="${i}" aria-label="${esc(p.name)} ceza">+1</button></div>`}).join('');
  $('#rules').innerHTML=S.rules.length?`<ol>${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<div class="small">Henüz kural yok.</div>';
  $('#log').innerHTML=S.log.map(l=>`<li>${esc(l)}</li>`).join('');
  $('#code2').textContent=S.code;
 }
 $('#players').onclick=e=>{const i=e.target.dataset.pen;if(i!=null)sock.emit('penalty',+i)};
+function confetti(){const C=['#e3262b','#ffc93c','#3b82e6','#2fa36b','#ff6fae','#f07b1f','#fff'];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%C.length];d.style.animationDuration=(2.4+Math.random()*2.4)+'s';d.style.animationDelay=Math.random()*.8+'s';d.style.borderRadius=Math.random()<.4?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}}
+function toast(t){const c=/içti|shot|yudum|ceza|içer/i.test(t)?'#e3262b':/kural|doğru|cesaret|soru|görev/i.test(t)?'#3b82e6':/mekan/i.test(t)?'#ff6fae':/kalkan|eş|aksan|tur kayb/i.test(t)?'#ffc93c':/tur|kazandı/i.test(t)?'#2fa36b':'#8b55d6';const d=document.createElement('div');d.className='toast';d.style.setProperty('--tc',c);d.textContent=t;const box=$('#toasts');box.prepend(d);while(box.children.length>4)box.lastChild.remove();setTimeout(()=>d.remove(),4200)}
+let lastLog=null;
 function renderOver(){
- const r=S.result;if(!r){$('#ov').classList.remove('show');return}
- $('#mod').innerHTML=`<h2>${r.winner?esc(r.winner)+' kazandı':'Oyun bitti'}</h2>${r.winner?`<p>Turu ilk o tamamladı. Kaybedenler veda için 1 ${esc(S.unit)} içer.</p>`:''}<p><b>Bar kralı:</b> ${esc(r.most)} · <b>Su perisi:</b> ${esc(r.least)}${r.baron?` · <b>Mekan baronu:</b> ${esc(r.baron)}`:''}</p>${r.table.map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${x.shots} ${esc(S.unit)}</b></div>`).join('')}<div class="btns"><button id="again">Rövanş (yeni tahta)</button><button id="toLobby">Lobiye dön</button></div>`;
+ const r=S.result;if(!r){$('#ov').classList.remove('show');window._confDone=0;return}
+ const tk=n=>{const p=S.players.find(x=>x.name===n);return p?tokHTML(p):''};
+ if(!window._confDone){window._confDone=1;confetti()}
+ $('#mod').innerHTML=`${TROPHY}<h2>${r.winner?esc(r.winner)+' kazandı':'Oyun bitti'}</h2>${r.winner?`<p>Turu ilk o tamamladı. Kaybedenler veda için 1 ${esc(S.unit)} içer.</p>`:''}<div class="awards"><span><b>${esc(r.most)}</b>Bar kralı</span><span><b>${esc(r.least)}</b>Su perisi</span>${r.baron?`<span><b>${esc(r.baron)}</b>Mekan baronu</span>`:''}</div>${r.table.map((x,i)=>`<div class="row"><span>${i+1}. ${tk(x.name)}${esc(x.name)}</span><b>${x.shots} ${esc(S.unit)}</b></div>`).join('')}<div class="btns"><button id="again">Rövanş (yeni tahta)</button><button id="toLobby">Lobiye dön</button></div>`;
  $('#ov').classList.add('show');
  $('#again').onclick=()=>sock.emit('host:start');$('#toLobby').onclick=()=>sock.emit('host:lobby');
 }
@@ -320,9 +415,10 @@ function render(){
  const lobby=S.phase==='lobby';
  $('#lobby').classList.toggle('hidden',!lobby);$('#game').classList.toggle('hidden',lobby);
  $('#endBtn').classList.toggle('hidden',S.phase!=='game');
- $('#chip').classList.toggle('hidden',lobby);$('#chip').textContent='Kod: '+S.code;
+ $('#chip').classList.toggle('hidden',lobby);$('#chip').innerHTML='<small>ODA KODU</small>'+esc(S.code);
  if(lobby){stopTick();$('#ov').classList.remove('show');renderCust();return renderLobby()}
  renderBoard();renderCenter();renderSide();
+ if(S.log[0]&&S.log[0]!==lastLog){if(lastLog!==null&&!/ attı$/.test(S.log[0]))toast(S.log[0]);lastLog=S.log[0]}
  if(S.phase==='over')renderOver();else $('#ov').classList.remove('show');
 }
 }
