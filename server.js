@@ -164,7 +164,7 @@ function setAv(p, d) {
 function view(R) {
   return {
     code: R.code, phase: R.phase, settings: R.settings, unit: unit(R), turn: R.turn, dice: R.dice, rollId: R.rollId, busy: R.busy,
-    players: R.players.map(p => ({ name: p.name, color: p.color, av: avView(R, p), connected: p.connected, pos: p.pos, shots: p.shots, shield: p.shield, skip: p.skip, accent: p.accent, buddy: p.buddy, laps: p.laps, bars: Object.values(R.own).filter(o => o === R.players.indexOf(p)).length })),
+    players: R.players.map(p => ({ name: p.name, color: p.color, bot: !!p.bot, av: avView(R, p), connected: p.connected, pos: p.pos, shots: p.shots, shield: p.shield, skip: p.skip, accent: p.accent, buddy: p.buddy, laps: p.laps, bars: Object.values(R.own).filter(o => o === R.players.indexOf(p)).length })),
     board: R.board.map((k, i) => tileView(R, k, i)), rules: R.rules, log: R.log.slice(0, 8),
     prompt: R.prompt && { id: R.prompt.id, to: R.prompt.to, title: R.prompt.title, text: R.prompt.text, color: R.prompt.color, options: R.prompt.options.map(o => o.t), input: R.prompt.input || null },
     effect: R.effect, result: R.result
@@ -182,6 +182,12 @@ function ask(R, to, title, text, options, color, input) {
     R.prompt = { id, to, title, text, color: color || '#e3262b', options: options.map(o => typeof o === 'string' ? { t: o, v: o } : o), input };
     R.pending = { id, resolve };
     push(R);
+    const bp = R.players[to];
+    if (bp && bp.bot) setTimeout(() => {
+      if (!R.pending || R.pending.id !== id) return;
+      const opts = R.prompt.options, o = input ? opts[0] : opts[Math.floor(Math.random() * opts.length)];
+      const res = R.pending.resolve; R.pending = null; R.prompt = null; push(R); res(o.v);
+    }, 1600 + Math.random() * 1400);
   });
 }
 const info = (R, to, title, text, color) => ask(R, to, title, text, ['Tamam'], color);
@@ -349,6 +355,11 @@ async function card(R, p, me, type) {
   if (v === 'pass') return drinkM(R, me, [p], 2, 'Pas geçti', '');
   log(R, `${p.name} ${type === 'truth' ? 'doğruyu söyledi' : 'cesaret gösterdi'}`);
 }
+function maybeBot(R) {
+  const p = R.players[R.turn], g = R.gid;
+  if (!p || !p.bot || R.phase !== 'game') return;
+  setTimeout(() => { if (R.gid === g && R.phase === 'game' && !R.busy && !R.prompt && R.players[R.turn] === p) doTurn(R); }, 1500 + Math.random() * 1000);
+}
 function endTurn(R) {
   const n = R.players.length;
   let i = R.turn;
@@ -362,6 +373,7 @@ function endTurn(R) {
   const c = R.players[i]; if (c.accent > 0) c.accent--;
   R.busy = false; R.prompt = null; push(R);
   io.to(R.code).emit('yourturn', i);
+  maybeBot(R);
 }
 function finish(R, p) {
   R.gid = (R.gid || 0) + 1;
@@ -381,6 +393,7 @@ function startGame(R) {
   Object.assign(R, { phase: 'game', board: buildBoard(R.settings.brd), own: {}, turn: 0, rules: [], log: [], prompt: null, pending: null, effect: null, result: null, busy: false, dice: 1 });
   log(R, 'Oyun başladı. İlk sıra: ' + R.players[0].name);
   push(R); io.to(R.code).emit('yourturn', 0);
+  maybeBot(R);
 }
 
 /* ---------------- bağlantılar ---------------- */
@@ -430,6 +443,14 @@ io.on('connection', sock => {
     if (Array.isArray(d?.spicy)) R.settings.spicy = d.spicy.map(x => clean(x, 160)).filter(Boolean).slice(0, 80);
     if (Array.isArray(d?.custom)) R.settings.custom = d.custom.map(x => clean(x, 140)).filter(Boolean).slice(0, 60);
     push(R);
+  });
+  sock.on('host:addBot', () => {
+    if (!isHost() || R.phase !== 'lobby' || R.players.length >= 10) return;
+    let n = 1; while (R.players.some(x => x.name === 'Bot ' + n)) n++;
+    const used = new Set(R.players.map(x => x.color));
+    const p = freshPlayer({ id: 'bot-' + crypto.randomBytes(6).toString('hex'), name: 'Bot ' + n, color: COLORS.find(c => !used.has(c)) || COLORS[0], bot: true, connected: true });
+    p.av = { type: 'icon', key: rnd(PAWNS) };
+    R.players.push(p); log(R, `${p.name} eklendi (test)`); push(R);
   });
   sock.on('host:kick', i => {
     if (!isHost() || R.phase !== 'lobby' || !R.players[i]) return;
