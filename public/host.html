@@ -113,6 +113,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   <div class="card">
     <div class="lbl">Oyuncular <span id="pc"></span></div>
     <div id="lplayers"></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn-ghost" id="botBtn">+ Bot ekle (test)</button><span class="small">Botlar kendi zarını atar ve seçimlerini kendisi yapar. Tek başına denemek için birkaç bot ekleyip başlat.</span></div>
     <div class="lbl">Seviye</div><div class="opts" id="lvl"></div>
     <div class="lbl">Oyun süresi</div><div class="opts" id="laps"></div>
     <div class="lbl">Tahta</div><div class="opts" id="brd"></div>
@@ -196,12 +197,13 @@ function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt ${S.sett
 function renderLobby(){
  $('#code').textContent=S.code;
  $('#pc').textContent=`(${S.players.length}/10)`;
- $('#lplayers').innerHTML=S.players.length?S.players.map((p,i)=>`<div class="pl">${tokHTML(p)}<span class="nm">${esc(p.name)}${p.connected?'':' <span class="badge off">BAĞLANTI YOK</span>'}</span><button data-kick="${i}" aria-label="Çıkar">Çıkar</button></div>`).join(''):'<div class="empty">Henüz kimse yok. Telefonlarınızdan katılın.</div>';
+ $('#lplayers').innerHTML=S.players.length?S.players.map((p,i)=>`<div class="pl">${tokHTML(p)}<span class="nm">${esc(p.name)}${p.bot?' <span class="badge">BOT</span>':''}${p.connected?'':' <span class="badge off">BAĞLANTI YOK</span>'}</span><button data-kick="${i}" aria-label="Çıkar">Çıkar</button></div>`).join(''):'<div class="empty">Henüz kimse yok. Telefonlarınızdan katılın.</div>';
  $('#lplayers').onclick=e=>{const k=e.target.dataset.kick;if(k!=null)sock.emit('host:kick',+k)};
  opts($('#lvl'),LEVELS,'lvl');opts($('#laps'),LAPS,'laps');opts($('#brd'),BRDS,'brd');
  const ok=S.players.length>=2;$('#startBtn').disabled=!ok;$('#startBtn').textContent=ok?'Oyunu başlat':'En az 2 oyuncu lazım';
 }
 $('#startBtn').onclick=()=>sock.emit('host:start');
+$('#botBtn').onclick=()=>sock.emit('host:addBot');
 
 /* oyun */
 function renderBoard(){
@@ -226,9 +228,9 @@ function renderCenter(){
   else if(ef&&ef.type==='duel')h+=`<div class="duel"><div><b>${esc(ef.an)}</b>${dice(ef.a)}</div><div><b>${esc(ef.bn)}</b>${dice(ef.b)}</div></div>`;
   else if(!pr)h+=dice(rolling?1+Math.floor(Math.random()*6):S.dice,rolling?'roll':'');
   if(pr){const to=S.players[pr.to];
-   h+=`<div class="ptitle" style="color:${esc(pr.color)}">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="pwait">${to?`${esc(to.name)} telefonundan seçiyor`:'Seçim bekleniyor'}${to&&!to.connected?' (bağlantısı yok, buradan seçebilirsiniz)':''}</div>`;
+   h+=`<div class="ptitle" style="color:${esc(pr.color)}">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="pwait">${to?(to.bot?`${esc(to.name)} düşünüyor...`:`${esc(to.name)} telefonundan seçiyor`):'Seçim bekleniyor'}${to&&!to.connected?' (bağlantısı yok, buradan seçebilirsiniz)':''}</div>`;
    h+=`<div class="popts">${pr.input?`<button data-txt="1">Rastgele kural</button>`:pr.options.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
-  }else if(!S.busy&&!ef){h+=`<div class="pwait">${cur.connected?`${esc(cur.name)}, telefonundan zarı at`:`${esc(cur.name)} bağlı değil`}</div>`;
+  }else if(!S.busy&&!ef){h+=`<div class="pwait">${cur.bot?`${esc(cur.name)} zar atmak üzere...`:cur.connected?`${esc(cur.name)}, telefonundan zarı at`:`${esc(cur.name)} bağlı değil`}</div>`;
    if(!cur.connected)h+=`<button class="btn-red" id="hostRoll">Buradan at</button>`}
  }
  h+=`<div class="lap">${S.settings.laps?`Hedef: ${S.settings.laps} tur · ${esc(cur.name)}: ${cur.laps}/${S.settings.laps}`:`Sınırsız oyun · ${esc(cur.name)}: ${cur.laps} tur`}</div>`;
@@ -245,7 +247,7 @@ function startTick(){if(tickT)return;let d=600;const t=()=>{beep(1000,.03);d=Mat
 function stopTick(){if(tickT){clearTimeout(tickT);tickT=null}}
 function renderSide(){
  $('#players').innerHTML=S.players.map((p,i)=>{
-  const bd=[p.connected?'':'BAĞLANTI YOK',p.shield?'KALKAN':'',p.skip?'PAS':'',p.accent?'AKSAN '+p.accent:'',p.buddy!=null&&S.players[p.buddy]?'EŞ: '+S.players[p.buddy].name:'',p.bars?p.bars+' MEKAN':''].filter(Boolean).map(x=>`<span class="badge ${x==='BAĞLANTI YOK'?'off':''}">${esc(x)}</span>`).join('');
+  const bd=[p.bot?'BOT':'',p.connected?'':'BAĞLANTI YOK',p.shield?'KALKAN':'',p.skip?'PAS':'',p.accent?'AKSAN '+p.accent:'',p.buddy!=null&&S.players[p.buddy]?'EŞ: '+S.players[p.buddy].name:'',p.bars?p.bars+' MEKAN':''].filter(Boolean).map(x=>`<span class="badge ${x==='BAĞLANTI YOK'?'off':''}">${esc(x)}</span>`).join('');
   return `<div class="pl ${i===S.turn?'cur':''}">${tokHTML(p)}<div class="nm">${esc(p.name)}<div>${bd}</div></div><span class="sc">${p.shots} ${esc(S.unit)}</span><button data-pen="${i}" aria-label="Ceza">+1</button></div>`}).join('');
  $('#rules').innerHTML=S.rules.length?`<ol>${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<div class="small">Henüz kural yok.</div>';
  $('#log').innerHTML=S.log.map(l=>`<li>${esc(l)}</li>`).join('');
