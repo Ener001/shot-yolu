@@ -31,8 +31,8 @@ h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.3px}
 .opt b{display:block}.opt small{color:var(--mut);font-weight:400}
 .opt.sel{border-color:var(--yel);background:#ffc93c22}
 .hidden{display:none!important}
-.coin{width:120px;height:120px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d9a21b);display:grid;place-items:center;font:20px "Rubik Mono One";color:#7a5300;box-shadow:0 5px 0 #a87a10;animation:flip 1.3s ease-out}
-@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(1800deg)}}
+.coin{width:120px;height:120px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d9a21b);display:grid;place-items:center;font:20px "Rubik Mono One";color:#7a5300;box-shadow:0 5px 0 #a87a10;animation:flip 2.8s cubic-bezier(.2,.6,.3,1)}
+@keyframes flip{from{transform:rotateY(0) translateY(0)}40%{transform:rotateY(1440deg) translateY(-40px)}to{transform:rotateY(2880deg) translateY(0)}}
 .boom{font:clamp(48px,9vw,96px)/1 "Rubik Mono One";color:var(--red);text-align:center;animation:pop .3s}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .pulse{animation:pulse .6s ease-in-out infinite}

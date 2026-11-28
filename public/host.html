@@ -31,20 +31,22 @@ header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(
 #game{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;padding:16px max(2vw,14px);max-width:1500px;margin:0 auto}
 @media(max-width:1000px){#game{grid-template-columns:minmax(0,1fr)}}
 .bwrap{overflow-x:auto}
-#board{display:grid;grid-template-columns:1.55fr repeat(11,minmax(0,1fr)) 1.55fr;grid-template-rows:1.55fr repeat(11,minmax(0,1fr)) 1.55fr;aspect-ratio:1;width:max(720px,min(100%,calc(100vh - 90px)));gap:3px;padding:3px;background:var(--tile);border-radius:14px;box-shadow:0 14px 40px #0008;margin:0 auto}
+#board{display:grid;grid-template-columns:1.6fr repeat(13,minmax(0,1fr)) 1.6fr;grid-template-rows:1.6fr repeat(13,minmax(0,1fr)) 1.6fr;aspect-ratio:1;width:max(780px,min(100%,calc(100vh - 90px)));gap:3px;padding:3px;background:var(--tile);border-radius:14px;box-shadow:0 14px 40px #0008;margin:0 auto}
 .tile{position:relative;background:var(--tile);color:var(--tink);padding:3px 2px 14px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;outline:1px solid #1d1a1630;transition:transform .2s;border:0 solid var(--c,#ccc)}
 .s-t{border-bottom-width:7px}.s-r{border-left-width:7px}.s-b{border-top-width:7px}.s-l{border-right-width:7px}
 .tile .n{position:absolute;top:1px;left:3px;font-size:8px;opacity:.45;font-weight:600}
-.tile .l{font-weight:800;font-size:clamp(8px,.72vw,11px);line-height:1.1;text-transform:uppercase;overflow-wrap:break-word;letter-spacing:-.2px}
+.tile .l{font-weight:800;font-size:clamp(7.5px,.66vw,10.5px);line-height:1.1;text-transform:uppercase;overflow-wrap:break-word;letter-spacing:-.2px}
 .tile.cor{background:var(--c);color:#fff}.tile.cor .l{font:clamp(9px,.95vw,14px)/1.1 "Rubik Mono One",sans-serif}
 .tile.cor .sub{font-size:clamp(8px,.6vw,10px);opacity:.85;margin-top:3px;font-weight:600}
 .tile.bar{padding-top:0;justify-content:flex-start}
-.tile.bar .band{background:var(--c);color:#fff;font-size:8px;font-weight:800;padding:2px 0;margin:0 -2px 3px}
-.tile.bar .own{font-size:8.5px;font-weight:800;margin:auto 0 2px;padding:1px 4px;border-radius:4px;color:#fff;align-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.bar .band{background:var(--c);color:#fff;font-size:7px;font-weight:800;padding:1px 0;margin:0 -2px 2px;line-height:1.2}
+.tile.bar{padding-bottom:12px}
+.tile.bar .own{font-size:8px;font-weight:800;margin:auto 0 0;padding:0 4px;line-height:1.4;border-radius:4px;color:#fff;align-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.spicy{background:#b5175a;color:#fff}.tile.spicy .n{color:#fff}
 .tile.hot{transform:scale(1.12);box-shadow:0 0 0 3px var(--yel),0 6px 14px #0008;z-index:3}
 .toks{position:absolute;bottom:2px;left:0;right:0;display:flex;justify-content:center;gap:1px;flex-wrap:wrap}
 .toks .tok{width:14px;height:14px;font-size:7px}
-#center{grid-area:2/2/13/13;background:radial-gradient(circle,#17573f,var(--bg2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;position:relative;overflow:hidden;text-align:center}
+#center{grid-area:2/2/15/15;background:radial-gradient(circle,#17573f,var(--bg2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;position:relative;overflow:hidden;text-align:center}
 #center .mark{position:absolute;font:clamp(40px,7vw,96px)/1 "Rubik Mono One";color:#ffffff0b;transform:rotate(-35deg);white-space:nowrap;pointer-events:none}
 .turnbox{position:relative;width:min(560px,94%);display:flex;flex-direction:column;align-items:center;gap:10px}
 .who{font:clamp(22px,2.6vw,36px)/1.1 "Rubik Mono One";overflow-wrap:anywhere}
@@ -66,7 +68,7 @@ aside{display:flex;flex-direction:column;gap:14px}
 .bars label{display:flex;align-items:center;gap:6px;font-size:13px}
 .bars label i{width:12px;height:12px;border-radius:3px;flex:none}
 .bars input,.cust textarea{padding:9px 10px;font-size:15px}
-.cust textarea{width:100%;min-height:190px;font:15px/1.45 Rubik,sans-serif;border-radius:12px;border:2px solid #0002;padding:10px;resize:vertical;background:#fff;color:var(--tink)}
+.cust textarea{width:100%;min-height:160px;font:15px/1.45 Rubik,sans-serif;border-radius:12px;border:2px solid #0002;padding:10px;resize:vertical;background:#fff;color:var(--tink)}
 .cust .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .cust .tools button{min-height:38px;font-size:14px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
@@ -115,7 +117,7 @@ aside{display:flex;flex-direction:column;gap:14px}
     <div class="lbl">Oyun süresi</div><div class="opts" id="laps"></div>
     <div class="lbl">Tahta</div><div class="opts" id="brd"></div>
     <button class="btn-red" id="startBtn" disabled>En az 2 oyuncu lazım</button>
-    <p class="small" style="margin-top:12px">Yanınızda su bulundurun, kimse istemediği bir şeyi yapmak zorunda değil, içtiyseniz araç kullanmayın.</p>
+    <p class="small" style="margin-top:12px">Yanınızda kova bulundurun, içtiyseniz bisiklet kullanmayın.</p>
   </div>
   <div class="card cust">
     <h3>Kişiselleştir</h3>
@@ -130,6 +132,11 @@ aside{display:flex;flex-direction:column;gap:14px}
         <textarea id="custom" placeholder="Her satıra bir soru ya da görev yaz.&#10;Örn: Bu masada en çok kime güvenirsin?&#10;Örn: Buradaki herkese birer lakap tak."></textarea>
         <div class="tools"><button class="btn-ghost" id="exBtn">Örnek soruları ekle</button><span class="small">Bu listeden "Ekstra soru" karesine gelene rastgele biri çıkar. Yapmayan 2 içer. Liste boşsa örnek sorular kullanılır.</span></div>
       </div>
+    </div>
+    <div style="margin-top:18px">
+      <div class="lbl">Ya yap ya iç görevleri <span class="small" id="sq"></span></div>
+      <textarea id="spicy" placeholder="Her satıra bir görev. Yapmayan 3 içer.&#10;Farklı bir ceza için satırın sonuna | ve sayı yaz.&#10;Örn: Üstünden bir kıyafet çıkar&#10;Örn: Eski sevgiline 'naber' at | 4"></textarea>
+      <div class="tools"><button class="btn-ghost" id="spBtn">Varsayılan görevleri ekle</button><span class="small">Tahtanın her kenarında 2 tane "Ya yap ya iç" karesi var. Liste boşsa varsayılan görevler kullanılır. Satır sonuna <b>| 4</b> yazarsan o görevin cezası 4 olur.</span></div>
     </div>
   </div>
 </section>
@@ -161,12 +168,13 @@ const LAPS=[{k:1,t:'1 tur',d:'Kısa, ~30 dk'},{k:2,t:'2 tur',d:'Uzun gece'},{k:0
 const BRDS=[{k:'mix',t:'Karışık',d:'Her oyunda yeni dizilim'},{k:'fix',t:'Sabit',d:'Hep aynı dizilim'}];
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const dice=(v,cls='')=>`<div class="dice ${cls}">${[...Array(9)].map((_,i)=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</div>`;
-function cell(i){if(i<=12)return[1,i+1];if(i<=24)return[i-11,13];if(i<=36)return[13,13-(i-24)];return[13-(i-36),1]}
-const side=i=>i%12===0?'c':i<12?'t':i<24?'r':i<36?'b':'l';
+const N=15,E=N-1;
+function cell(i){if(i<=E)return[1,i+1];if(i<=2*E)return[i-E+1,N];if(i<=3*E)return[N,N-(i-2*E)];return[N-(i-3*E),1]}
+const side=i=>i%E===0?'c':i<E?'t':i<2*E?'r':i<3*E?'b':'l';
 
 /* ses */
 function beep(f=440,d=.08,type='square',vol=.06){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g).connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d+.02)}catch(e){}}
-const SFX={roll:()=>{for(let i=0;i<7;i++)setTimeout(()=>beep(300+i*45,.04),i*90)},step:()=>beep(620,.05,'triangle'),back:()=>beep(240,.06,'triangle'),lap:()=>{beep(660,.1);setTimeout(()=>beep(990,.15),100)},buy:()=>{beep(520,.08);setTimeout(()=>beep(780,.12),90)},coin:()=>{for(let i=0;i<10;i++)setTimeout(()=>beep(900,.03),i*120)},boom:()=>beep(70,.8,'sawtooth',.12),win:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*150))}};
+const SFX={roll:()=>{for(let i=0;i<18;i++)setTimeout(()=>beep(280+i*25,.04),i*105)},step:()=>beep(620,.05,'triangle'),back:()=>beep(240,.06,'triangle'),lap:()=>{beep(660,.1);setTimeout(()=>beep(990,.15),100)},buy:()=>{beep(520,.08);setTimeout(()=>beep(780,.12),90)},coin:()=>{for(let i=0;i<20;i++)setTimeout(()=>beep(900,.03),i*130);setTimeout(()=>beep(600,.15),2800)},boom:()=>beep(70,.8,'sawtooth',.12),win:()=>{[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*150))}};
 sock.on('sfx',s=>SFX[s]&&SFX[s]());
 document.addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}},{once:true});
 $('#sndBtn').onclick=()=>{snd=!snd;$('#sndBtn').textContent='Ses: '+(snd?'açık':'kapalı')};
@@ -204,17 +212,17 @@ function renderBoard(){
   const toks=S.players.map(p=>p.pos===i?tokHTML(p):'').join('');
   if(t.kind==='cor')return `<div class="tile cor ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="l">${esc(t.label)}</span><span class="sub">${esc(t.sub)}</span><div class="toks">${toks}</div></div>`;
   if(t.kind==='bar'){const o=t.owner!=null?S.players[t.owner]:null;return `<div class="tile bar ${hot}" data-k="bar" style="${pos};--c:${esc(t.color)}"><div class="band">MEKAN</div><span class="l">${esc(t.label)}</span>${o?`<span class="own" style="background:${esc(o.color)}">${esc(o.name)}</span>`:'<span class="own" style="background:#0003">Satılık</span>'}<div class="toks">${toks}</div></div>`}
-  return `<div class="tile s-${side(i)} ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span><span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
+  return `<div class="tile s-${side(i)} ${t.k==='spicy'?'spicy':''} ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span><span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
  b.appendChild(center);
 }
 function renderCenter(){
  const cur=S.players[S.turn]||{name:'',color:'#fff'},tb=$('#tb'),pr=S.prompt,ef=S.effect;
- if(S.rollId!==lastRoll){lastRoll=S.rollId;rolling=true;setTimeout(()=>{rolling=false;S&&renderCenter()},800)}
+ if(S.rollId!==lastRoll){lastRoll=S.rollId;rolling=true;setTimeout(()=>{rolling=false;S&&renderCenter()},1950);const spin=()=>{if(rolling&&S){renderCenter();setTimeout(spin,120)}};setTimeout(spin,120)}
  let h=`<div class="small">Sıra</div><div class="who" style="color:${esc(cur.color)}">${esc(cur.name)}</div>`;
  if(ef&&ef.type==='bomb'){h+=`<div class="ptitle">Bomba tıkırdıyor</div><div class="ptext pulse">${esc(ef.cat)}</div><div class="pwait">Örnek söyle, bardağı sağa ver!</div>`;startTick()}
  else{stopTick();
   if(ef&&ef.type==='boom')h+=`<div class="boom">BOOM</div>`;
-  else if(ef&&ef.type==='coin')h+=`<div class="coin" data-id="${ef.id}">${esc(ef.res)}</div>`;
+  else if(ef&&ef.type==='coin')h+=`<div class="coin" data-id="${ef.id}" data-res="${esc(ef.res)}">${Date.now()-(window._coinT?.[ef.id]||Date.now())>2800?esc(ef.res):'?'}</div>`;
   else if(ef&&ef.type==='duel')h+=`<div class="duel"><div><b>${esc(ef.an)}</b>${dice(ef.a)}</div><div><b>${esc(ef.bn)}</b>${dice(ef.b)}</div></div>`;
   else if(!pr)h+=dice(rolling?1+Math.floor(Math.random()*6):S.dice,rolling?'roll':'');
   if(pr){const to=S.players[pr.to];
@@ -225,6 +233,7 @@ function renderCenter(){
  }
  h+=`<div class="lap">${S.settings.laps?`Hedef: ${S.settings.laps} tur · ${esc(cur.name)}: ${cur.laps}/${S.settings.laps}`:`Sınırsız oyun · ${esc(cur.name)}: ${cur.laps} tur`}</div>`;
  tb.innerHTML=h;
+ if(ef&&ef.type==='coin'){window._coinT=window._coinT||{};if(!window._coinT[ef.id]){window._coinT[ef.id]=Date.now();setTimeout(()=>{const c=document.querySelector(`.coin[data-id="${ef.id}"]`);if(c)c.textContent=c.dataset.res},2800)}}
 }
 $('#tb').addEventListener('click',e=>{
  if(e.target.id==='hostRoll')return sock.emit('host:roll');
@@ -255,6 +264,7 @@ const DESC=[
  ['park','Bar molası','#2fa36b','Gelen kişi istediği birine 1 içki ikram eder.'],
  ['gojail','Hapse gir','#e3262b','Doğruca hapishaneye gidersin, maaş almazsın. 1 içki içer ve bir tur beklersin.'],
  ['bar','Mekan','#ff6fae','Satılıksa 1 içki karşılığında satın alabilirsin. Başkasının mekanına gelen sahibine 1 içki giriş ücreti öder, sahip o rengin iki mekanına da sahipse 2. Kendi mekanına gelirsen birine ikram edersin.'],
+ ['spicy','Ya yap ya iç','#b5175a','Her kenarda 2 tane var. Cesur bir görev çıkar, ör. "Üstünden bir kıyafet çıkar". Yapmazsan 3 içki (görevin yanında farklı bir sayı yazıyorsa o kadar). Görevleri lobiden değiştirebilirsiniz.'],
  ['shot','1 içki','#e3262b','Gelen 1 içki içer.'],
  ['shot2','2 içki','#e3262b','Gelen 2 içki içer.'],
  ['target','Birini seç','#e3262b','Gelen birini seçer, o kişi 2 içki içer.'],
@@ -288,16 +298,21 @@ $('#board').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t
 /* kişiselleştirme */
 const GC=['#ff6fae','#19c3cf','#a0522d','#7a9e1f'];
 const EXAMPLES=["Bu masada en çok kime güvenirsin, neden?","Son 24 saatte yaptığın en garip şey neydi?","Hiç yanlış kişiye mesaj attın mı? Anlat.","Grubun en dağınık kişisi kim?","Bir günlüğüne buradaki birinin hayatını yaşasan kimi seçerdin?","Bugüne kadar aldığın en kötü hediye neydi?","Buradaki herkese birer lakap tak.","En son hangi konuda haksız çıktın ama kabul etmedin?","Sağındakine 10 saniye boyunca göz teması kur, gülen içer.","Telefonundaki en son kaydettiğin numarayı söyle."];
-let custT=null,barT=null;
+let custT=null,barT=null,spT=null;
+const SPICY_DEF=["Üstünden bir kıyafet çıkar (aksesuar, saat, gözlük sayılmaz)","Son mesajlaştığın kişiye 'seni düşünüyordum' yaz ve cevabı herkese göster","Eski sevgiline 'naber' at","Son aramalarındaki 3. kişiyi ara ve 'seni seviyorum' de","Telefonunu sağındakine ver, 1 dakika galerine baksın","Tarayıcı geçmişindeki son 5 siteyi sesli oku","Masadan birine ilk izlenimini dürüstçe söyle","Bir ayakkabını çıkar, bir tur boyunca kafanda taşı","Instagram'da en son beğendiğin fotoğrafı herkese göster","Masadaki birine en sinir olduğun huyunu söyle","Bir sonraki turuna kadar her cümleni şarkı söyleyerek kur","Son attığın 5 mesajı sesli oku | 2","Grubun seçtiği bir kişiye sesli mesajla iltifat et","Masadakilerden birinin seçtiği bir şeyi profil fotoğrafın yap (1 saat) | 4"];
 function renderCust(){
  if(!$('#bars').children.length)$('#bars').innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<label><i style="background:${GC[i>>1]}"></i><input data-b="${i}" maxlength="20" aria-label="Mekan ${i+1}"></label>`).join('');
  document.querySelectorAll('#bars input').forEach(inp=>{if(document.activeElement!==inp&&!barT)inp.value=S.settings.bars?.[+inp.dataset.b]||''});
  const ta=$('#custom');if(document.activeElement!==ta&&!custT)ta.value=(S.settings.custom||[]).join('\n');
  $('#cq').textContent=`(${(S.settings.custom||[]).length} soru)`;
+ const sp=$('#spicy');if(document.activeElement!==sp&&!spT)sp.value=(S.settings.spicy||[]).join('\n');
+ $('#sq').textContent=(S.settings.spicy||[]).length?`(${S.settings.spicy.length} görev)`:'(boş: varsayılanlar kullanılır)';
 }
 const sendBars=()=>sock.emit('host:settings',{bars:[...document.querySelectorAll('#bars input')].map(i=>i.value.trim())});
 $('#bars').addEventListener('input',()=>{clearTimeout(barT);barT=setTimeout(()=>{barT=null;sendBars()},400)});
 $('#custom').addEventListener('input',()=>{clearTimeout(custT);custT=setTimeout(()=>{custT=null;sock.emit('host:settings',{custom:$('#custom').value.split('\n')})},500)});
+$('#spicy').addEventListener('input',()=>{clearTimeout(spT);spT=setTimeout(()=>{spT=null;sock.emit('host:settings',{spicy:$('#spicy').value.split('\n')})},500)});
+$('#spBtn').onclick=()=>{clearTimeout(spT);spT=null;const cur=$('#spicy').value.split('\n').map(x=>x.trim()).filter(Boolean);$('#spicy').value=cur.concat(SPICY_DEF.filter(x=>!cur.includes(x))).join('\n');sock.emit('host:settings',{spicy:$('#spicy').value.split('\n')})};
 $('#exBtn').onclick=()=>{clearTimeout(custT);custT=null;const cur=$('#custom').value.split('\n').map(x=>x.trim()).filter(Boolean);const add=EXAMPLES.filter(x=>!cur.includes(x));$('#custom').value=cur.concat(add).join('\n');sock.emit('host:settings',{custom:$('#custom').value.split('\n')})};
 function render(){
  const lobby=S.phase==='lobby';

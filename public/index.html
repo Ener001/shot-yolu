@@ -68,7 +68,7 @@ details ol,details ul{padding-left:18px;margin:8px 0 2px}details li{margin:3px 0
       <a class="host" href="/host">Oyun kur<small>Bu cihaz ana ekran olur (laptop / TV)</small></a>
       <button class="joinb" id="goJoin" type="button">Kodla katıl<small>Ana ekrandaki 4 harfli kodu gir</small></button>
     </div>
-    <p class="small" style="margin-top:18px">Yanınızda su bulundurun, kimse istemediği bir şeyi yapmak zorunda değil, içtiyseniz araç kullanmayın.</p>
+    <p class="small" style="margin-top:18px">Yanınızda kova bulundurun, içtiyseniz bisiklet kullanmayın.</p>
   </section>
 
   <section id="joinV" class="hidden">
@@ -155,7 +155,7 @@ function render(){
  const st=$('#stage'),pr=S.prompt,cur=S.players[S.turn],ef=S.effect;
  if(S.phase==='lobby'){st.innerHTML=`<div class="big">Hazırsın</div><div class="wait">Ana ekrandan oyunun başlatılmasını bekle.<br>Odada ${S.players.length} kişi var.</div><div class="small">Piyonunu değiştirmek için üstteki simgeye dokun.</div>`;return}
  if(S.phase==='over'){const r=S.result||{};st.innerHTML=`<div class="big">${r.winner?esc(r.winner)+' kazandı':'Oyun bitti'}</div><div>${(r.table||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${x.shots} ${esc(S.unit)}</b></div>`).join('')}</div><div class="wait">Rövanş için ana ekranı bekle.</div>`;return}
- if(S.rollId!==lastRoll){if(lastRoll!==null){rollUntil=Date.now()+900;setTimeout(render,950)}lastRoll=S.rollId}
+ if(S.rollId!==lastRoll){if(lastRoll!==null){rollUntil=Math.max(rollUntil,Date.now()+1950);setTimeout(render,2000)}lastRoll=S.rollId}
  const rolling=Date.now()<rollUntil;
  if(pr&&pr.to===me){
   if(st.dataset.pid===pr.id)return; st.dataset.pid=pr.id; vib(60);
@@ -166,6 +166,8 @@ function render(){
  st.dataset.pid='';
  if(ef&&ef.type==='bomb'){st.innerHTML=`<div class="big pulse" style="color:var(--org)">BOMBA</div><div class="ptext">${esc(ef.cat)}</div><div class="wait">Örnek söyle, bardağı sağına ver!</div>`;return}
  if(ef&&ef.type==='boom'){st.innerHTML=`<div class="boom">BOOM</div>`;return}
+ if(ef&&ef.type==='coin'){if(st.dataset.coin!==String(ef.id)){st.dataset.coin=ef.id;st.innerHTML=`<div class="wait">Yazı tura</div><div class="coin" id="pc">?</div>`;setTimeout(()=>{const c=$('#pc');if(c)c.textContent=ef.res},2800)}return}
+ st.dataset.coin='';
  if(pr){const to=S.players[pr.to];st.innerHTML=`<div class="big" style="font-size:24px">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="wait">${to?esc(to.name)+' seçiyor...':''}</div>`;return}
  if(S.turn===me&&!S.busy&&!rolling){st.innerHTML=`<div class="wait">Sıra sende</div><button id="rollBtn">ZAR AT</button>`;return}
  const mine=S.turn===me;
@@ -174,7 +176,7 @@ function render(){
 }
 $('#stage').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;
- if(b.id==='rollBtn'){b.disabled=true;vib(30);rollUntil=Date.now()+1200;sock.emit('roll');return render()}
+ if(b.id==='rollBtn'){b.disabled=true;vib(30);rollUntil=Date.now()+2000;sock.emit('roll');return render()}
  const pr=S.prompt;if(!pr)return;
  if(b.dataset.sub){const v=$('#txt').value.trim();if(!v)return $('#txt').focus();sock.emit('answer',{id:pr.id,text:v})}
  else if(b.dataset.i!=null)sock.emit('answer',{id:pr.id,i:+b.dataset.i});
