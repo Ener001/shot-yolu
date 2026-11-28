@@ -72,30 +72,53 @@ const DARE = {
 const REFLEX = ["En son burnuna dokunan içer!", "En son elini kaldıran içer!", "En son yere dokunan içer!", "En son 'şelale' diye bağıran içer!", "Gözlüklü olanlar içer!", "Siyah giyen herkes içer!", "Şarjı en az olan içer!", "Bu ay doğum günü olan içer!", "Telefonunu en son masaya koyan içer!", "Zarı atanın sağındaki ve solundaki içer!"];
 const CATS = ["Futbol takımları", "Araba markaları", "Türk şarkıcılar", "Meyveler", "Ülkeler", "Kahvaltılık şeyler", "Diziler", "Hayvanlar", "Rakı masası mezeleri", "İstanbul semtleri", "Kokteyl isimleri", "Çizgi film karakterleri", "Sosyal medya uygulamaları", "Bira markaları", "Okulda olan şeyler"];
 const EXTRA_EX = ["Bu masada en çok kime güvenirsin, neden?", "Son 24 saatte yaptığın en garip şey neydi?", "Hiç yanlış kişiye mesaj attın mı? Anlat.", "Grubun en dağınık kişisi kim?", "Bir günlüğüne buradaki birinin hayatını yaşasan kimi seçerdin?", "Bugüne kadar aldığın en kötü hediye neydi?", "Buradaki herkese birer lakap tak.", "En son hangi konuda haksız çıktın ama kabul etmedin?"];
+const DEFAULT_SPICY = [
+  "Üstünden bir kıyafet çıkar (aksesuar, saat, gözlük sayılmaz)",
+  "Son mesajlaştığın kişiye 'seni düşünüyordum' yaz ve cevabı herkese göster",
+  "Eski sevgiline 'naber' at",
+  "Son aramalarındaki 3. kişiyi ara ve 'seni seviyorum' de",
+  "Telefonunu sağındakine ver, 1 dakika galerine baksın",
+  "Tarayıcı geçmişindeki son 5 siteyi sesli oku",
+  "Masadan birine ilk izlenimini dürüstçe söyle",
+  "Bir ayakkabını çıkar, bir tur boyunca kafanda taşı",
+  "Instagram'da en son beğendiğin fotoğrafı herkese göster",
+  "Masadaki birine en sinir olduğun huyunu söyle",
+  "Bir sonraki turuna kadar her cümleni şarkı söyleyerek kur",
+  "Son attığın 5 mesajı sesli oku | 2",
+  "Grubun seçtiği bir kişiye sesli mesajla iltifat et",
+  "Masadakilerden birinin seçtiği bir şeyi profil fotoğrafın yap (1 saat) | 4"
+];
 const PAWNS = ['bardak', 'yildiz', 'tac', 'kalp', 'simsek', 'sapka', 'zar', 'ay'];
 const RULES = ["Sol elle içilir", "Kimse 'içmek' kelimesini söyleyemez", "İçmeden önce 'şerefe' denir", "Kimseyi adıyla çağırmak yok", "Telefona dokunan içer", "Gülen içer"];
 
-const CAT = { drink: '#e3262b', safe: '#2fa36b', card: '#3b82e6', mini: '#f07b1f', move: '#8b55d6', power: '#ffc93c' };
+const CAT = { spicy: '#b5175a', drink: '#e3262b', safe: '#2fa36b', card: '#3b82e6', mini: '#f07b1f', move: '#8b55d6', power: '#ffc93c' };
 const TILES = {
   shot: ['1 {u}', 'drink'], shot2: ['2 {u}', 'drink'], target: ['Birini seç: 2 {u}', 'drink'], all: ['Herkes içer', 'drink'], fall: ['Şelale', 'drink'], selfie: ['Grup selfie', 'drink'],
   safe: ['Güvenli', 'safe'], water: ['Su molası', 'safe'],
   truth: ['Doğruluk', 'card'], dare: ['Cesaret', 'card'], tod: ['Doğruluk / Cesaret', 'card'], rule: ['Kural koy', 'card'], custom: ['Ekstra soru', 'card'], reflex: ['Refleks', 'card'],
   coin: ['Yazı tura', 'mini'], tkm: ['Taş kağıt makas', 'mini'], bomb: ['Bomba', 'mini'], duel: ['Zar düello', 'mini'],
   back: ['2 geri', 'move'], portal: ['Işınlan +4', 'move'], slide: ['Kaydırak −5', 'move'], swap: ['Yer değiştir', 'move'],
+  spicy: ['Ya yap ya iç', 'spicy'],
   accent: ['Aksanla konuş', 'power'], buddy: ['İçki eşi', 'power'], shield: ['Kalkan', 'power'], skip: ['Tur kaybı', 'power']
 };
 const POOL = { shot: 3, shot2: 2, target: 2, all: 1, fall: 1, selfie: 1, safe: 1, water: 1, truth: 2, dare: 3, custom: 2, tod: 1, rule: 1, reflex: 1, coin: 1, tkm: 1, bomb: 2, duel: 1, back: 1, portal: 2, slide: 1, swap: 1, accent: 1, buddy: 1, shield: 1, skip: 1 };
-const SIZE = 48, CORNERS = { 0: 'START', 12: 'jail', 24: 'park', 36: 'gojail' };
+const SIZE = 56, CORNERS = { 0: 'START', 14: 'jail', 28: 'park', 42: 'gojail' };
 const CORN = { START: ['Başla', 'Geçen birine 2 {u} dağıtır', '#1d1a16'], jail: ['Hapishane', 'Sadece ziyaret', '#5a4a3a'], park: ['Bar molası', 'Birine 1 ikram et', '#2fa36b'], gojail: ['Hapse gir', '1 içki + 1 tur ceza', '#e3262b'] };
 const DEFAULT_BARS = ['Meyhane Lüfer', 'Taverna Kuzu', 'Bar Lodos', 'Pub Martı', 'Kulüp Neon', 'Teras 34', 'Kokteyl Odası', 'Gece Kuşu'];
 const BARS = [{ n: 'Meyhane Lüfer', g: 0 }, { n: 'Taverna Kuzu', g: 0 }, { n: 'Bar Lodos', g: 1 }, { n: 'Pub Martı', g: 1 }, { n: 'Kulüp Neon', g: 2 }, { n: 'Teras 34', g: 2 }, { n: 'Kokteyl Odası', g: 3 }, { n: 'Gece Kuşu', g: 3 }];
-const BARPOS = [4, 8, 16, 20, 28, 32, 40, 44], GCOL = ['#ff6fae', '#19c3cf', '#a0522d', '#7a9e1f'];
+const BARPOS = [4, 9, 18, 23, 32, 37, 46, 51], SPICYPOS = [6, 12, 20, 26, 34, 40, 48, 54], GCOL = ['#ff6fae', '#19c3cf', '#a0522d', '#7a9e1f'];
 
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function wait(R, ms) { const g = R.gid; await sleep(ms); if (R.gid !== g) throw new Error('stale'); }
 const unit = R => ({ hafif: 'yudum', normal: 'shot', agir: 'shot', sifir: 'ceza' })[R.settings.lvl] || 'shot';
 const barName = (R, i) => R.settings.bars?.[i] || DEFAULT_BARS[i];
+function draw(R, key, list) {
+  R.bags = R.bags || {};
+  let b = R.bags[key];
+  if (!b || !b.length || b.src !== list) { b = list.slice().sort(() => Math.random() - .5); b.src = list; R.bags[key] = b; }
+  return b.pop();
+}
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
 
 function buildBoard(mode) {
@@ -105,7 +128,7 @@ function buildBoard(mode) {
   for (const k in POOL) for (let i = 0; i < POOL[k]; i++) arr.push(k);
   for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
   const b = [];
-  for (let i = 0; i < SIZE; i++) b.push(CORNERS[i] || (BARPOS.includes(i) ? 'bar' + BARPOS.indexOf(i) : arr.pop()));
+  for (let i = 0; i < SIZE; i++) b.push(CORNERS[i] || (BARPOS.includes(i) ? 'bar' + BARPOS.indexOf(i) : SPICYPOS.includes(i) ? 'spicy' : arr.pop()));
   return b;
 }
 
@@ -188,7 +211,7 @@ async function doTurn(R) {
   try {
     const v = 1 + Math.floor(Math.random() * 6);
     R.dice = v; R.rollId++; sfx(R, 'roll'); push(R);
-    await wait(R, 900);
+    await wait(R, 2100);
     log(R, `${p.name} ${v} attı`);
     await move(R, p, v);
     if (await afterMove(R, p, me)) return;
@@ -219,7 +242,7 @@ async function land(R, p, me, depth = 0) {
   if (k === 'START') return;
   if (k === 'jail') { log(R, `${p.name} hapishaneyi ziyaret etti`); return info(R, me, 'Hapishane', 'Sadece ziyaret. İçeridekilere el salla.', '#5a4a3a'); }
   if (k === 'park') { const q = await pick(R, me, 'Bar molası', `${p.name}, kime 1 ${u} ikram ediyorsun?`, [me], '#2fa36b'); if (q != null) await drinkM(R, me, [P(q)], 1, 'İkram', ''); return; }
-  if (k === 'gojail') { await info(R, me, 'Hapse gir', `${p.name} doğruca hapse. Başlangıçtan geçmeden, maaş almadan. 1 ${u} iç ve bir tur bekle.`, '#e3262b'); p.pos = 12; p.skip = 1; push(R); return drinkM(R, me, [p], 1, 'Hücre servisi', ''); }
+  if (k === 'gojail') { await info(R, me, 'Hapse gir', `${p.name} doğruca hapse. Başlangıçtan geçmeden, maaş almadan. 1 ${u} iç ve bir tur bekle.`, '#e3262b'); p.pos = 14; p.skip = 1; push(R); return drinkM(R, me, [p], 1, 'Hücre servisi', ''); }
   if (k.startsWith('bar')) return barLand(R, p, me, +k.slice(3));
   const col = CAT[TILES[k][1]];
   switch (k) {
@@ -239,6 +262,14 @@ async function land(R, p, me, depth = 0) {
       v = v === '__rnd' ? rnd(RULES) : clean(v, 90) || rnd(RULES);
       R.rules.push(v); if (R.rules.length > 6) R.rules.shift(); log(R, `${p.name} kural koydu: ${v}`); return;
     }
+    case 'spicy': {
+      const list = R.settings.spicy?.length ? R.settings.spicy : DEFAULT_SPICY;
+      let txt = draw(R, 'spicy', list), n = 3;
+      const m = txt.match(/^(.*?)\s*\|\s*(\d{1,2})\s*$/); if (m) { txt = m[1]; n = Math.max(1, Math.min(10, +m[2])); }
+      const v = await ask(R, me, 'Ya yap ya iç', `${txt}\nYapmazsan ${n} ${u}.`, [{ t: 'Yaptım', v: 'ok' }, { t: `${n} ${u} içerim`, v: 'drink' }], CAT.spicy);
+      if (v === 'drink') return drinkM(R, me, [p], n, 'Korktun', '');
+      log(R, `${p.name} cesur görevi yaptı`); sfx(R, 'buy'); return;
+    }
     case 'custom': {
       const list = R.settings.custom?.length ? R.settings.custom : EXTRA_EX, ex = !R.settings.custom?.length;
       const v = await ask(R, me, ex ? 'Ekstra soru (örnek)' : 'Ekstra soru', rnd(list), [{ t: 'Yaptım', v: 'ok' }, { t: `Yapmadım (2 ${u})`, v: 'pass' }], '#3b82e6');
@@ -249,7 +280,7 @@ async function land(R, p, me, depth = 0) {
     case 'coin': {
       await ask(R, me, 'Yazı tura', `Tura: 2 ${u} · Yazı: 1 ${u}`, ['At'], col);
       const tura = Math.random() < .5; R.effect = { type: 'coin', res: tura ? 'TURA' : 'YAZI', id: Date.now() }; sfx(R, 'coin'); push(R);
-      await wait(R, 1700); R.effect = null;
+      await wait(R, 3400); R.effect = null;
       return drinkM(R, me, [p], tura ? 2 : 1, tura ? 'Tura geldi' : 'Yazı geldi', '');
     }
     case 'tkm': {
@@ -272,7 +303,7 @@ async function land(R, p, me, depth = 0) {
       const q = await pick(R, me, 'Zar düellosu', `${p.name}, kime meydan okuyorsun? Düşük atan 2 ${u} içer.`, [me], col); if (q == null) return;
       const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
       R.effect = { type: 'duel', a, b, an: p.name, bn: P(q).name, id: Date.now() }; sfx(R, 'roll'); push(R);
-      await wait(R, 2200); R.effect = null;
+      await wait(R, 3200); R.effect = null;
       if (a === b) return drinkM(R, me, [p, P(q)], 1, 'Berabere', `${a} – ${b}. İkiniz de içiyorsunuz.`);
       return drinkM(R, me, [a < b ? p : P(q)], 2, 'Düello bitti', `${a} – ${b}`);
     }
@@ -360,7 +391,7 @@ io.on('connection', sock => {
 
   sock.on('host:create', () => {
     const code = newCode(), token = crypto.randomBytes(8).toString('hex');
-    R = { code, hostToken: token, settings: { lvl: 'normal', laps: 1, brd: 'mix', bars: DEFAULT_BARS.slice(), custom: [] }, players: [], phase: 'lobby', board: buildBoard('mix'), own: {}, turn: 0, rules: [], log: [], prompt: null, pending: null, effect: null, result: null, busy: false, dice: 1, rollId: 0, touched: Date.now() };
+    R = { code, hostToken: token, settings: { lvl: 'normal', laps: 1, brd: 'mix', bars: DEFAULT_BARS.slice(), custom: [], spicy: [] }, players: [], phase: 'lobby', board: buildBoard('mix'), own: {}, turn: 0, rules: [], log: [], prompt: null, pending: null, effect: null, result: null, busy: false, dice: 1, rollId: 0, touched: Date.now() };
     rooms.set(code, R); role = 'host'; sock.join(code);
     sock.emit('hosted', { code, token }); push(R);
   });
@@ -396,6 +427,7 @@ io.on('connection', sock => {
     if ([0, 1, 2].includes(d?.laps)) R.settings.laps = d.laps;
     if (['mix', 'fix'].includes(d?.brd)) R.settings.brd = d.brd;
     if (Array.isArray(d?.bars)) R.settings.bars = DEFAULT_BARS.map((x, i) => clean(d.bars[i], 20) || x);
+    if (Array.isArray(d?.spicy)) R.settings.spicy = d.spicy.map(x => clean(x, 160)).filter(Boolean).slice(0, 80);
     if (Array.isArray(d?.custom)) R.settings.custom = d.custom.map(x => clean(x, 140)).filter(Boolean).slice(0, 60);
     push(R);
   });
