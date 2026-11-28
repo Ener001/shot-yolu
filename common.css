@@ -1,0 +1,40 @@
+:root{color-scheme:dark;--bg:#0d3a2b;--bg2:#0a2c21;--ink:#f6efe0;--tile:#f4ead5;--tink:#1d1a16;--red:#e3262b;--yel:#ffc93c;--blu:#3b82e6;--grn:#2fa36b;--org:#f07b1f;--pur:#8b55d6;--mut:#a9c8bb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 30% 0%,#17573f 0,var(--bg) 55%,var(--bg2) 100%) fixed;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:600;color:var(--tink);background:var(--tile)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{font:16px Rubik,sans-serif;padding:12px;border-radius:12px;border:2px solid #0002;width:100%;color:var(--tink);background:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid #ffffff33}
+.card{background:#0006;border:1px solid #ffffff1a;border-radius:16px;padding:16px}
+.small{font-size:13px;color:var(--mut)}
+.mono{font-family:"Rubik Mono One",sans-serif}
+h3{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.3px}
+.tok{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 3px #0007;font-size:8px;color:#fff;display:inline-grid;place-items:center;font-weight:800;flex:none}
+.tok svg{width:72%;height:72%;display:block}
+.tok.img{background-size:cover;background-position:center;background-color:#fff;border-width:2.5px}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;margin:2px 3px 0 0;background:var(--yel);color:var(--tink)}
+.badge.off{background:#ffffff30;color:var(--ink)}
+.pl{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff12}
+.pl:last-child{border:0}.pl.cur .nm{color:var(--yel)}
+.pl .nm{font-weight:600;flex:1;overflow-wrap:anywhere}
+.pl .sc{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl button{min-height:32px;padding:0 9px;font-size:13px}
+.dice{width:96px;height:96px;margin:0 auto;background:#fff;border-radius:18px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px;box-shadow:0 6px 0 #c9c1ae,0 10px 20px #0006}
+.dice i{width:16px;height:16px;border-radius:50%;background:var(--red);place-self:center;visibility:hidden}
+.dice i.on{visibility:visible}
+.dice.roll{animation:roll .5s ease-in-out infinite}
+@keyframes roll{50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg)}}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.opt{background:#ffffff12;color:var(--ink);border:2px solid transparent;text-align:left;padding:10px 12px;line-height:1.25}
+.opt b{display:block}.opt small{color:var(--mut);font-weight:400}
+.opt.sel{border-color:var(--yel);background:#ffc93c22}
+.hidden{display:none!important}
+.coin{width:120px;height:120px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d9a21b);display:grid;place-items:center;font:20px "Rubik Mono One";color:#7a5300;box-shadow:0 5px 0 #a87a10;animation:flip 1.3s ease-out}
+@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(1800deg)}}
+.boom{font:clamp(48px,9vw,96px)/1 "Rubik Mono One";color:var(--red);text-align:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pulse{animation:pulse .6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

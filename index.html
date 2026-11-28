@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d3a2b">
+<title>Shot Yolu · Telefon</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script src="pawns.js"></script>
+<style>
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:480px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+.top{display:flex;align-items:center;gap:10px}
+.top .me{font-weight:800;font-size:18px;flex:1;overflow-wrap:anywhere}
+.top .sc{font:18px "Rubik Mono One"}
+h1{font:clamp(34px,10vw,48px)/1.02 "Rubik Mono One";margin:20px 0 6px}
+h1 span{color:var(--red)}
+label{display:block;font-weight:800;font-size:13px;text-transform:uppercase;margin:16px 0 6px}
+#code{text-transform:uppercase;font:28px "Rubik Mono One";letter-spacing:6px;text-align:center}
+.go{width:100%;min-height:58px;font-size:20px;margin-top:20px}
+.err{color:#ffb3b3;font-weight:600;min-height:24px;margin-top:10px}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.big{font:clamp(26px,8vw,38px)/1.1 "Rubik Mono One";overflow-wrap:anywhere}
+.ptext{font-size:20px;font-weight:600;white-space:pre-line}
+#rollBtn{width:min(260px,80vw);height:min(260px,80vw);border-radius:50%;margin:0 auto;font:clamp(26px,8vw,36px) "Rubik Mono One";background:var(--red);color:#fff;box-shadow:0 10px 0 #9e1519,0 18px 30px #0008;transition:transform .1s}
+#rollBtn:active{transform:translateY(6px);box-shadow:0 4px 0 #9e1519}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choices button{min-height:58px;font-size:18px}
+.choices button.pl-btn{display:flex;align-items:center;gap:10px;justify-content:center}
+.wait{color:var(--mut);font-size:15px}
+.foot{display:flex;gap:8px}
+.foot button{flex:1}
+details{background:#0006;border:1px solid #ffffff1a;border-radius:14px;padding:10px 14px}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details ol,details ul{padding-left:18px;margin:8px 0 2px}details li{margin:3px 0;font-size:14px}
+#sheet{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:30}
+#sheet.show{display:flex}
+#sheet .in{background:var(--tile);color:var(--tink);width:100%;border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+#sheet .in h3{margin-bottom:12px}
+#sheet .in button{width:100%;margin:5px 0;background:var(--tink);color:#fff;min-height:52px}
+#sheet .in button.alt{background:transparent;color:var(--tink);border:2px solid #0003}
+.pawns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pawns button{aspect-ratio:1;min-height:0;padding:6px;background:#ffffff14;border:3px solid transparent;border-radius:14px;display:grid;place-items:center;color:var(--ink);font-size:11px;line-height:1.1}
+.pawns button.sel{border-color:var(--yel);background:#ffc93c22}
+.pawns button .tok{width:38px;height:38px;font-size:16px}
+.pawns .up{font-weight:800}
+.pawns .up .tok{border-style:dashed}
+#sheet .pawns button{background:#0000000f;color:var(--tink)}
+.top .tok{width:36px;height:36px;font-size:15px;cursor:pointer}
+.dice-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dice-wrap .dice{width:110px;height:110px}
+.home{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.home a,.home button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-decoration:none;min-height:96px;padding:16px 20px;border-radius:18px;font-size:22px;font-weight:800;text-align:left}
+.home small{font-size:14px;font-weight:400;opacity:.85}
+.home .host{background:var(--red);color:#fff}
+.home .joinb{background:var(--tile);color:var(--tink)}
+.back{background:none;color:var(--mut);min-height:36px;padding:0;font-weight:600}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff14}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="homeV" class="hidden">
+    <h1>Shot <span>Yolu</span></h1>
+    <p class="small">Monopoly tarzı parti oyunu. Bir ekran tahtayı gösterir, herkes kendi telefonundan oynar.</p>
+    <div class="home">
+      <a class="host" href="/host">Oyun kur<small>Bu cihaz ana ekran olur (laptop / TV)</small></a>
+      <button class="joinb" id="goJoin" type="button">Kodla katıl<small>Ana ekrandaki 4 harfli kodu gir</small></button>
+    </div>
+    <p class="small" style="margin-top:18px">Yanınızda su bulundurun, kimse istemediği bir şeyi yapmak zorunda değil, içtiyseniz araç kullanmayın.</p>
+  </section>
+
+  <section id="joinV" class="hidden">
+    <button class="back" id="goHome" type="button">← Geri</button>
+    <h1>Shot <span>Yolu</span></h1>
+    <p class="small">Ana ekrandaki oda kodunu yaz ve ismini seç.</p>
+    <form id="jf">
+      <label for="code">Oda kodu</label><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" inputmode="text">
+      <label for="name">İsmin</label><input id="name" maxlength="16" autocomplete="nickname">
+      <label>Piyonun</label><div class="pawns" id="pawnPick"></div>
+      <input type="file" id="file" accept="image/*" class="hidden">
+      <button class="btn-red go" type="submit">Katıl</button>
+      <div class="err" id="err"></div>
+    </form>
+  </section>
+
+  <section id="playV" class="hidden" style="display:flex;flex-direction:column;gap:14px;flex:1">
+    <div class="top card"><span id="myTok"></span><span class="me" id="me"></span><span class="sc" id="mySc"></span></div>
+    <div id="badges"></div>
+    <div class="stage" id="stage"></div>
+    <div class="foot"><button class="btn-ghost" id="penBtn">Ceza yaz</button><button class="btn-ghost" id="tblBtn">Skorlar</button></div>
+    <details><summary>Masa kuralları</summary><div id="rules"></div></details>
+  </section>
+</div>
+<div id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const sock=io();
+let S=null,me=-1,joined=null,lastRoll=null,rollUntil=0;
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const diceHTML=(v,roll)=>`<div class="dice ${roll?'roll':''}">${[...Array(9)].map((_,i)=>`<i class="${PIPS[v].includes(i)?'on':''}"></i>`).join('')}</div>`;
+/* piyon seçimi */
+let av=null;try{av=JSON.parse(store.get('sy-av')||'null')}catch(e){}
+if(!av)av={icon:Object.keys(PAWNS)[Math.floor(Math.random()*8)]};
+const avStr=a=>a&&a.img?'img:'+a.img:a&&a.icon?'icon:'+a.icon:'';
+function pickerHTML(){
+ const col=(S&&S.players[me]&&S.players[me].color)||'#e3262b';
+ const up=av.img?`<button type="button" class="up sel" data-up="1"><span class="tok img" style="border-color:${col};background-image:url('${av.img}')"></span></button>`:`<button type="button" class="up" data-up="1"><span class="tok" style="background:#ffffff22">+</span>Fotoğraf</button>`;
+ return Object.keys(PAWNS).map(k=>`<button type="button" data-icon="${k}" class="${av.icon===k?'sel':''}" aria-label="${PAWN_NAMES[k]}">${tokHTML({name:'',color:col,av:'icon:'+k})}</button>`).join('')+up;
+}
+function drawPicker(el){el.innerHTML=pickerHTML()}
+function toJpeg(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.8))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+let pickTarget=null;
+function onPick(e,el){const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.icon){av={icon:b.dataset.icon};saveAv();drawPicker(el)}
+ if(b.dataset.up){pickTarget=el;$('#file').value='';$('#file').click()}}
+function saveAv(){store.set('sy-av',JSON.stringify(av));if(joined)sock.emit('setAvatar',av)}
+$('#file').onchange=async()=>{const f=$('#file').files[0];if(!f)return;try{av={img:await toJpeg(f)};saveAv();if(pickTarget)drawPicker(pickTarget)}catch(e){alert('Bu fotoğraf okunamadı, başka bir tane dene.')}};
+drawPicker($('#pawnPick'));$('#pawnPick').onclick=e=>onPick(e,$('#pawnPick'));
+const q=new URLSearchParams(location.search);
+$('#code').value=(q.get('r')||'').toUpperCase();
+const showJoin=on=>{$('#homeV').classList.toggle('hidden',on);$('#joinV').classList.toggle('hidden',!on);if(on)setTimeout(()=>($('#code').value?$('#name'):$('#code')).focus(),50)};
+showJoin(!!q.get('r'));
+$('#goJoin').onclick=()=>showJoin(true);$('#goHome').onclick=()=>showJoin(false);
+$('#name').value=store.get('sy-name')||'';
+
+
+function join(){const code=$('#code').value.trim().toUpperCase(),name=$('#name').value.trim();
+ const id=store.get('sy-id-'+code)||'';sock.emit('join',{code,name,id,av})}
+$('#jf').onsubmit=e=>{e.preventDefault();$('#err').textContent='';join()};
+sock.on('connect',()=>{if(joined)sock.emit('join',{code:joined.code,id:joined.id,name:store.get('sy-name')||''})});
+sock.on('joinError',m=>{$('#err').textContent=m;if(joined){joined=null;show(false)}});
+sock.on('joined',d=>{joined=d;me=d.index;store.set('sy-id-'+d.code,d.id);store.set('sy-code',d.code);if($('#name').value.trim())store.set('sy-name',$('#name').value.trim());show(true)});
+sock.on('kicked',n=>{if(S&&S.players[me]&&S.players[me].name===n){joined=null;show(false);$('#err').textContent='Ana ekrandan çıkarıldın.'}});
+sock.on('yourturn',i=>{if(S&&S.players[i]&&joined&&S.players[i].name===myName())vib([80,60,80])});
+sock.on('sfx',s=>{if(s==='boom')vib([400,100,400])});
+sock.on('state',st=>{S=st;if(joined){const i=S.players.findIndex(p=>p.name===myName());if(i<0&&S.phase==='lobby'){/* çıkarılmış olabilir */}else me=i}render()});
+const myName=()=>S&&joined?(S.players[me]?.name||store.get('sy-name')):store.get('sy-name');
+function show(on){$('#homeV').classList.add('hidden');$('#joinV').classList.toggle('hidden',on);$('#playV').classList.toggle('hidden',!on)}
+
+function render(){
+ if(!joined||!S)return;
+ const p=S.players[me];if(!p)return;
+ $('#myTok').innerHTML=tokHTML(p);$('#me').textContent=p.name;$('#mySc').textContent=S.phase==='lobby'?'':`${p.shots} ${S.unit}`;
+ $('#badges').innerHTML=[p.shield?'KALKAN':'',p.skip?'TUR PAS':'',p.accent?`AKSAN (${p.accent} tur)`:'',p.buddy!=null&&S.players[p.buddy]?'İÇKİ EŞİN: '+S.players[p.buddy].name:'',p.bars?p.bars+' MEKAN':'',S.phase!=='lobby'&&S.settings.laps?`TUR ${p.laps}/${S.settings.laps}`:''].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join('');
+ $('#rules').innerHTML=S.rules.length?`<ol>${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<p class="small">Henüz kural yok.</p>';
+ $('#penBtn').disabled=S.phase!=='game';
+ const st=$('#stage'),pr=S.prompt,cur=S.players[S.turn],ef=S.effect;
+ if(S.phase==='lobby'){st.innerHTML=`<div class="big">Hazırsın</div><div class="wait">Ana ekrandan oyunun başlatılmasını bekle.<br>Odada ${S.players.length} kişi var.</div><div class="small">Piyonunu değiştirmek için üstteki simgeye dokun.</div>`;return}
+ if(S.phase==='over'){const r=S.result||{};st.innerHTML=`<div class="big">${r.winner?esc(r.winner)+' kazandı':'Oyun bitti'}</div><div>${(r.table||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${x.shots} ${esc(S.unit)}</b></div>`).join('')}</div><div class="wait">Rövanş için ana ekranı bekle.</div>`;return}
+ if(S.rollId!==lastRoll){if(lastRoll!==null){rollUntil=Date.now()+900;setTimeout(render,950)}lastRoll=S.rollId}
+ const rolling=Date.now()<rollUntil;
+ if(pr&&pr.to===me){
+  if(st.dataset.pid===pr.id)return; st.dataset.pid=pr.id; vib(60);
+  let h=`<div class="big" style="color:${esc(pr.color==='#1d1a16'?'#ffc93c':pr.color)}">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="choices">`;
+  if(pr.input)h+=`<input id="txt" maxlength="90" placeholder="${esc(pr.input.placeholder||'')}"><button class="btn-red" data-sub="1">${esc(pr.input.submit||'Gönder')}</button>`;
+  h+=pr.options.map((o,i)=>{const pl=S.players.find(x=>x.name===o);return `<button data-i="${i}" class="${pl?'pl-btn':''} ${pr.input?'btn-ghost':''}">${pl?`<span class="tok" style="background:${esc(pl.color)}"></span>`:''}${esc(o)}</button>`}).join('');
+  st.innerHTML=h+'</div>';return}
+ st.dataset.pid='';
+ if(ef&&ef.type==='bomb'){st.innerHTML=`<div class="big pulse" style="color:var(--org)">BOMBA</div><div class="ptext">${esc(ef.cat)}</div><div class="wait">Örnek söyle, bardağı sağına ver!</div>`;return}
+ if(ef&&ef.type==='boom'){st.innerHTML=`<div class="boom">BOOM</div>`;return}
+ if(pr){const to=S.players[pr.to];st.innerHTML=`<div class="big" style="font-size:24px">${esc(pr.title)}</div><div class="ptext">${esc(pr.text)}</div><div class="wait">${to?esc(to.name)+' seçiyor...':''}</div>`;return}
+ if(S.turn===me&&!S.busy&&!rolling){st.innerHTML=`<div class="wait">Sıra sende</div><button id="rollBtn">ZAR AT</button>`;return}
+ const mine=S.turn===me;
+ st.innerHTML=`<div class="wait">${mine?'Senin zarın':'Sıra'}</div>${mine?'':`<div class="big" style="color:${esc(cur?.color)}">${esc(cur?.name)}</div>`}<div class="dice-wrap">${S.busy||rolling?diceHTML(rolling?1+Math.floor(Math.random()*6):S.dice,rolling):''}<div class="wait">${rolling?'Zar dönüyor...':S.busy?`${esc(cur?.name)} ${S.dice} attı, piyon ilerliyor`:'Zarı atmasını bekle'}</div></div><div class="small">${esc(S.busy?'':S.log[0]||'')}</div>`;
+ if(rolling){clearTimeout(window._rt);window._rt=setTimeout(()=>{if(Date.now()<rollUntil)render()},110)}
+}
+$('#stage').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!S)return;
+ if(b.id==='rollBtn'){b.disabled=true;vib(30);rollUntil=Date.now()+1200;sock.emit('roll');return render()}
+ const pr=S.prompt;if(!pr)return;
+ if(b.dataset.sub){const v=$('#txt').value.trim();if(!v)return $('#txt').focus();sock.emit('answer',{id:pr.id,text:v})}
+ else if(b.dataset.i!=null)sock.emit('answer',{id:pr.id,i:+b.dataset.i});
+ $('#stage').querySelectorAll('button').forEach(x=>x.disabled=true);
+});
+function sheet(html){$('#sheetIn').innerHTML=html;$('#sheet').classList.add('show')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.dataset.close)$('#sheet').classList.remove('show');const i=e.target.closest('[data-pen]')?.dataset.pen;if(i!=null){sock.emit('penalty',+i);vib(40);$('#sheet').classList.remove('show')}};
+$('#penBtn').onclick=()=>sheet(`<h3>Kim kural bozdu? (+1 ${esc(S.unit)})</h3>${S.players.map((p,i)=>`<button data-pen="${i}">${esc(p.name)}</button>`).join('')}<button class="alt" data-close="1">Vazgeç</button>`);
+$('#myTok').onclick=()=>{sheet(`<h3>Piyonunu değiştir</h3><div class="pawns" id="sp"></div><button class="alt" data-close="1" style="margin-top:12px">Tamam</button>`);drawPicker($('#sp'));$('#sp').onclick=e=>onPick(e,$('#sp'))};
+$('#tblBtn').onclick=()=>sheet(`<h3>Skorlar</h3>${[...S.players].sort((a,b)=>b.shots-a.shots).map(p=>`<div class="row" style="border-color:#0001"><span>${esc(p.name)}</span><b>${p.shots} ${esc(S.unit)}</b></div>`).join('')}<button class="alt" data-close="1" style="margin-top:12px">Kapat</button>`);
+}
+</script>
+</body>
+</html>
