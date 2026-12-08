@@ -165,7 +165,7 @@ function view(R) {
   return {
     code: R.code, phase: R.phase, settings: R.settings, unit: unit(R), turn: R.turn, dice: R.dice, rollId: R.rollId, busy: R.busy,
     players: R.players.map(p => ({ name: p.name, color: p.color, bot: !!p.bot, av: avView(R, p), connected: p.connected, pos: p.pos, shots: p.shots, shield: p.shield, skip: p.skip, accent: p.accent, buddy: p.buddy, laps: p.laps, bars: Object.values(R.own).filter(o => o === R.players.indexOf(p)).length })),
-    board: R.board.map((k, i) => tileView(R, k, i)), rules: R.rules, log: R.log.slice(0, 8),
+    board: R.board.map((k, i) => tileView(R, k, i)), rules: R.rules, log: R.log.slice(0, 8), chat: (R.chat || []).slice(-25),
     prompt: R.prompt && { id: R.prompt.id, to: R.prompt.to, title: R.prompt.title, text: R.prompt.text, color: R.prompt.color, options: R.prompt.options.map(o => o.t), input: R.prompt.input || null },
     effect: R.effect, result: R.result
   };
@@ -219,7 +219,9 @@ async function doTurn(R) {
     R.dice = v; R.rollId++; sfx(R, 'roll'); push(R);
     await wait(R, 2100);
     log(R, `${p.name} ${v} attı`);
+    await wait(R, 700); // ana ekran kamerası piyona yaklaşsın
     await move(R, p, v);
+    await wait(R, 650); // kareye vardıktan sonra kısa bir an
     if (await afterMove(R, p, me)) return;
     await land(R, p, me);
     if (R.phase === 'game') endTurn(R);
@@ -231,7 +233,7 @@ async function move(R, p, n) {
     p.pos = (p.pos + dir + SIZE) % SIZE;
     if (dir > 0 && p.pos === 0) { p.laps++; p.lapBonus = true; sfx(R, 'lap'); }
     sfx(R, dir > 0 ? 'step' : 'back'); push(R);
-    await wait(R, 170);
+    await wait(R, 380);
   }
 }
 async function afterMove(R, p, me) {
@@ -474,6 +476,16 @@ io.on('connection', sock => {
     if (d.text != null && R.prompt.input) v = clean(d.text, 90);
     else { const o = R.prompt.options[d.i]; if (!o) return; v = o.v; }
     const res = R.pending.resolve; R.pending = null; R.prompt = null; push(R); res(v);
+  });
+  sock.on('chat', d => {
+    if (!R || role !== 'player') return;
+    const p = R.players.find(x => x.id === myId); if (!p) return;
+    const text = clean(d?.text, 140); if (!text) return;
+    const now = Date.now(); if (sock.lastChat && now - sock.lastChat < 800) return; sock.lastChat = now;
+    R.chat = R.chat || [];
+    const m = { id: now + '-' + Math.random().toString(36).slice(2, 6), n: p.name, c: p.color, av: avView(R, p), t: text };
+    R.chat.push(m); if (R.chat.length > 60) R.chat.shift();
+    io.to(R.code).emit('chatmsg', m); push(R);
   });
   sock.on('penalty', i => {
     if (!R || R.phase !== 'game' || !R.players[i]) return;
