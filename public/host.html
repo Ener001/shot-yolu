@@ -172,6 +172,17 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#082419
 .awards span{background:#1d1a160f;border-radius:12px;padding:8px 10px;font-size:13px}
 .awards b{display:block;font-size:15px}
 
+/* sohbet + kamera */
+#board{position:relative;transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.7,.3,1);will-change:transform}
+.bwrap.zoom{overflow:hidden;border-radius:22px}
+.chatlist{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;padding-right:4px}
+.cm{display:flex;gap:8px;align-items:flex-start}
+.cm .tok{width:26px;height:26px;font-size:11px;flex:none}
+.cm .bub{background:#ffffff14;border-radius:4px 14px 14px 14px;padding:6px 10px;font-size:14px;overflow-wrap:anywhere}
+.cm .bub b{display:block;font-size:12px;margin-bottom:1px}
+.toast.chat{display:flex;gap:10px;align-items:center;border-left-color:#3b82e6;font-size:16px;padding:10px 14px}
+.toast.chat .tok{width:34px;height:34px;font-size:13px;flex:none}
+.toast.chat b{display:block;font-size:12px;color:#6a6253}
 /* büyük piyonlar */
 .toks{bottom:1px;gap:0;z-index:2}
 .toks .tok{width:clamp(22px,2vw,32px);height:clamp(22px,2vw,32px);font-size:11px;border-width:2.5px;margin-left:-9px;box-shadow:0 3px 6px #0009}
@@ -241,6 +252,7 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,#082419
     <div class="tabs"><button class="on" data-tab="play">Oyun</button><button data-tab="guide">Kareler ne demek?</button></div>
     <div class="card hidden" id="guideCard"><h3>Kareler</h3><div class="small" style="margin-bottom:8px">Tahtadaki bir kareye tıklarsan burada açıklaması işaretlenir.</div><div class="guide" id="guide"></div></div>
     <div class="card tabplay"><h3>Skor tablosu</h3><div id="players"></div><div class="small" style="margin-top:6px">Kural bozanı +1 ile cezalandırın.</div></div>
+    <div class="card tabplay"><h3>Sohbet</h3><div class="chatlist" id="chat"></div><div class="small" style="margin-top:6px">Herkes kendi telefonundan yazabilir.</div></div>
     <div class="card rules tabplay"><h3>Masa kuralları</h3><div id="rules"></div></div>
     <div class="card log tabplay"><h3>Son olaylar</h3><ul id="log"></ul></div>
     <div class="card joinmini tabplay"><img id="qr2" alt=""><div><div class="small">Sonradan katılmak için</div><b id="url2"></b><div class="small">Kod: <b id="code2"></b></div></div></div>
@@ -287,6 +299,7 @@ sock.on('hosted',d=>{if(!d){try{sessionStorage.removeItem('shotyolu-host')}catch
  try{sessionStorage.setItem('shotyolu-host',JSON.stringify(d))}catch(e){}
  fetch('/info?code='+d.code+'&base='+encodeURIComponent(location.origin)).then(r=>r.json()).then(i=>{qrInfo=i;$('#qr').src=i.qr;$('#qr2').src=i.qr;$('#url').textContent=i.short;$('#url2').textContent=i.short}).catch(()=>{})});
 sock.on('state',st=>{S=st;render()});
+sock.on('chatmsg',m=>{beep(1200,.05,'sine');const d=document.createElement('div');d.className='toast chat';d.innerHTML=`${tokHTML({name:m.n,color:m.c,av:m.av})}<div><b>${esc(m.n)}</b>${esc(m.t)}</div>`;const box=$('#toasts');box.prepend(d);while(box.children.length>5)box.lastChild.remove();setTimeout(()=>d.remove(),6000)});
 
 /* lobi */
 function opts(el,list,key){el.innerHTML=list.map(o=>`<button class="opt ${S.settings[key]===o.k?'sel':''}" data-v="${o.k}"><b>${o.t}</b><small>${o.d}</small></button>`).join('');
@@ -309,14 +322,23 @@ function renderBoard(){
  b.innerHTML=S.board.map((t,i)=>{
   const [r,c]=cell(i),pos=`grid-row:${r};grid-column:${c}`,hot=cur&&cur.pos===i?'hot':'';
   const toks=S.players.map(p=>p.pos===i?tokHTML(p):'').join('');
-  if(t.kind==='cor')return `<div class="tile cor ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}">${ic(t.k)}<span class="l">${esc(t.label)}</span><span class="sub">${esc(t.sub)}</span><div class="toks">${toks}</div></div>`;
-  if(t.kind==='bar'){const o=t.owner!=null?S.players[t.owner]:null;return `<div class="tile bar ${hot}" data-k="bar" style="${pos};--c:${esc(t.color)}"><div class="band">MEKAN</div>${ic('bar')}<span class="l">${esc(t.label)}</span>${o?`<span class="own" style="background:${esc(o.color)}">${esc(o.name)}</span>`:'<span class="own" style="background:#0003">Satılık</span>'}<div class="toks">${toks}</div></div>`}
-  return `<div class="tile s-${side(i)} ${t.k==='spicy'?'spicy':''} ${hot}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span>${ic(t.k)}<span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
+  if(t.kind==='cor')return `<div class="tile cor ${hot}" data-i="${i}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}">${ic(t.k)}<span class="l">${esc(t.label)}</span><span class="sub">${esc(t.sub)}</span><div class="toks">${toks}</div></div>`;
+  if(t.kind==='bar'){const o=t.owner!=null?S.players[t.owner]:null;return `<div class="tile bar ${hot}" data-i="${i}" data-k="bar" style="${pos};--c:${esc(t.color)}"><div class="band">MEKAN</div>${ic('bar')}<span class="l">${esc(t.label)}</span>${o?`<span class="own" style="background:${esc(o.color)}">${esc(o.name)}</span>`:'<span class="own" style="background:#0003">Satılık</span>'}<div class="toks">${toks}</div></div>`}
+  return `<div class="tile s-${side(i)} ${t.k==='spicy'?'spicy':''} ${hot}" data-i="${i}" data-k="${esc(t.k)}" style="${pos};--c:${esc(t.color)}"><span class="n">${i}</span>${ic(t.k)}<span class="l">${esc(t.label)}</span><div class="toks">${toks}</div></div>`}).join('');
  b.appendChild(center);
+}
+function zoomCam(){
+ const b=$('#board'),w=b.parentElement,cur=S&&S.players[S.turn];
+ const on=S&&S.phase==='game'&&S.busy&&!S.prompt&&!S.effect&&!rolling&&cur;
+ if(!on){b.style.transform='';w.classList.remove('zoom');return}
+ const t=b.querySelector(`.tile[data-i="${cur.pos}"]`);if(!t)return;
+ const z=2.2,x=t.offsetLeft+t.offsetWidth/2,y=t.offsetTop+t.offsetHeight/2,W=b.offsetWidth,H=b.offsetHeight;
+ const tx=Math.min(0,Math.max(W-W*z,W/2-x*z)),ty=Math.min(0,Math.max(H-H*z,H/2-y*z));
+ w.classList.add('zoom');b.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;
 }
 function renderCenter(){
  const cur=S.players[S.turn]||{name:'',color:'#fff'},tb=$('#tb'),pr=S.prompt,ef=S.effect;
- if(S.rollId!==lastRoll){lastRoll=S.rollId;rolling=true;setTimeout(()=>{rolling=false;S&&renderCenter()},1950);const spin=()=>{if(rolling&&S){renderCenter();setTimeout(spin,120)}};setTimeout(spin,120)}
+ if(S.rollId!==lastRoll){lastRoll=S.rollId;rolling=true;setTimeout(()=>{rolling=false;if(S){renderCenter();zoomCam()}},1950);const spin=()=>{if(rolling&&S){renderCenter();setTimeout(spin,120)}};setTimeout(spin,120)}
  let h=`<div class="turncard" style="--pc:${esc(cur.color)}"><div class="bigtok">${tokHTML(cur)}</div><div class="small">Sıra</div><div class="who" style="color:${esc(cur.color)}">${esc(cur.name)}</div>`;
  if(ef&&ef.type==='bomb'){h+=`<div class="ptitle">Bomba tıkırdıyor</div><div class="ptext pulse">${esc(ef.cat)}</div><div class="pwait">Örnek söyle, bardağı sağa ver!</div>`;startTick()}
  else{stopTick();
@@ -352,6 +374,9 @@ function renderSide(){
  $('#rules').innerHTML=S.rules.length?`<ol>${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<div class="small">Henüz kural yok.</div>';
  $('#log').innerHTML=S.log.map(l=>`<li>${esc(l)}</li>`).join('');
  $('#code2').textContent=S.code;
+ const cl=$('#chat'),atB=cl.scrollHeight-cl.scrollTop-cl.clientHeight<30;
+ cl.innerHTML=(S.chat||[]).length?S.chat.slice(-12).map(m=>`<div class="cm">${tokHTML({name:m.n,color:m.c,av:m.av})}<div class="bub"><b style="color:${esc(m.c)}">${esc(m.n)}</b>${esc(m.t)}</div></div>`).join(''):'<div class="small">Henüz mesaj yok.</div>';
+ if(atB)cl.scrollTop=cl.scrollHeight;
 }
 $('#players').onclick=e=>{const i=e.target.dataset.pen;if(i!=null)sock.emit('penalty',+i)};
 function confetti(){const C=['#e3262b','#ffc93c','#3b82e6','#2fa36b','#ff6fae','#f07b1f','#fff'];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=C[i%C.length];d.style.animationDuration=(2.4+Math.random()*2.4)+'s';d.style.animationDelay=Math.random()*.8+'s';d.style.borderRadius=Math.random()<.4?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}}
@@ -427,7 +452,7 @@ function render(){
  $('#endBtn').classList.toggle('hidden',S.phase!=='game');
  $('#chip').classList.toggle('hidden',lobby);$('#chip').innerHTML='<small>ODA KODU</small>'+esc(S.code);
  if(lobby){stopTick();$('#ov').classList.remove('show');renderCust();return renderLobby()}
- renderBoard();renderCenter();renderSide();
+ renderBoard();renderCenter();renderSide();zoomCam();
  if(S.log[0]&&S.log[0]!==lastLog){if(lastLog!==null&&!/ attı$/.test(S.log[0]))toast(S.log[0]);lastLog=S.log[0]}
  if(S.phase==='over')renderOver();else $('#ov').classList.remove('show');
 }

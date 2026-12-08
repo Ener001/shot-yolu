@@ -56,6 +56,16 @@ details ol,details ul{padding-left:18px;margin:8px 0 2px}details li{margin:3px 0
 .home .host{background:var(--red);color:#fff}
 .home .joinb{background:var(--tile);color:var(--tink)}
 .back{background:none;color:var(--mut);min-height:36px;padding:0;font-weight:600}
+.chatbox{display:flex;flex-direction:column;gap:8px}
+.chatlist{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto}
+.msg{display:flex;gap:6px;align-items:flex-end}
+.msg .tok{width:24px;height:24px;font-size:10px}
+.msg .bub{background:#ffffff16;border-radius:14px 14px 14px 4px;padding:6px 10px;font-size:14px;max-width:80%;overflow-wrap:anywhere}
+.msg .bub b{display:block;font-size:11px}
+.msg.me{flex-direction:row-reverse}.msg.me .bub{background:#e3262bcc;border-radius:14px 14px 4px 14px}
+.quick{display:flex;gap:6px;flex-wrap:wrap}
+.quick button{min-height:36px;padding:0 10px;font-size:18px;background:#ffffff14;color:var(--ink)}
+.chatform{display:flex;gap:6px}.chatform input{flex:1;padding:10px}.chatform button{flex:none}
 .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff14}
 </style>
 </head>
@@ -90,6 +100,9 @@ details ol,details ul{padding-left:18px;margin:8px 0 2px}details li{margin:3px 0
     <div id="badges"></div>
     <div class="stage" id="stage"></div>
     <div class="foot"><button class="btn-ghost" id="penBtn">Ceza yaz</button><button class="btn-ghost" id="tblBtn">Skorlar</button></div>
+    <div class="card chatbox"><b>Sohbet</b><div class="chatlist" id="chatList"></div>
+      <div class="quick" id="quick"><button type="button">🍻</button><button type="button">😂</button><button type="button">🔥</button><button type="button">😱</button><button type="button">👏</button><button type="button">İÇ İÇ İÇ!</button></div>
+      <form class="chatform" id="chatForm"><input id="chatIn" maxlength="140" placeholder="Bir şey yaz..." autocomplete="off" enterkeyhint="send"><button class="btn-red" type="submit">Gönder</button></form></div>
     <details><summary>Masa kuralları</summary><div id="rules"></div></details>
   </section>
 </div>
@@ -152,6 +165,9 @@ function render(){
  $('#badges').innerHTML=[p.shield?'KALKAN':'',p.skip?'TUR PAS':'',p.accent?`AKSAN (${p.accent} tur)`:'',p.buddy!=null&&S.players[p.buddy]?'İÇKİ EŞİN: '+S.players[p.buddy].name:'',p.bars?p.bars+' MEKAN':'',S.phase!=='lobby'&&S.settings.laps?`TUR ${p.laps}/${S.settings.laps}`:''].filter(Boolean).map(x=>`<span class="badge">${esc(x)}</span>`).join('');
  $('#rules').innerHTML=S.rules.length?`<ol>${S.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:'<p class="small">Henüz kural yok.</p>';
  $('#penBtn').disabled=S.phase!=='game';
+ const cl=$('#chatList'),atB=cl.scrollHeight-cl.scrollTop-cl.clientHeight<30,mn=myName();
+ cl.innerHTML=(S.chat||[]).length?S.chat.slice(-30).map(m=>`<div class="msg ${m.n===mn?'me':''}">${tokHTML({name:m.n,color:m.c,av:m.av})}<div class="bub">${m.n===mn?'':`<b style="color:${esc(m.c)}">${esc(m.n)}</b>`}${esc(m.t)}</div></div>`).join(''):'<div class="small">Henüz mesaj yok. İlk sen yaz!</div>';
+ if(atB)cl.scrollTop=cl.scrollHeight;
  const st=$('#stage'),pr=S.prompt,cur=S.players[S.turn],ef=S.effect;
  if(S.phase==='lobby'){st.innerHTML=`<div class="big">Hazırsın</div><div class="wait">Ana ekrandan oyunun başlatılmasını bekle.<br>Odada ${S.players.length} kişi var.</div><div class="small">Piyonunu değiştirmek için üstteki simgeye dokun.</div>`;return}
  if(S.phase==='over'){const r=S.result||{};st.innerHTML=`<div class="big">${r.winner?esc(r.winner)+' kazandı':'Oyun bitti'}</div><div>${(r.table||[]).map(x=>`<div class="row"><span>${esc(x.name)}</span><b>${x.shots} ${esc(S.unit)}</b></div>`).join('')}</div><div class="wait">Rövanş için ana ekranı bekle.</div>`;return}
@@ -185,6 +201,8 @@ $('#stage').addEventListener('click',e=>{
 function sheet(html){$('#sheetIn').innerHTML=html;$('#sheet').classList.add('show')}
 $('#sheet').onclick=e=>{if(e.target.id==='sheet'||e.target.dataset.close)$('#sheet').classList.remove('show');const i=e.target.closest('[data-pen]')?.dataset.pen;if(i!=null){sock.emit('penalty',+i);vib(40);$('#sheet').classList.remove('show')}};
 $('#penBtn').onclick=()=>sheet(`<h3>Kim kural bozdu? (+1 ${esc(S.unit)})</h3>${S.players.map((p,i)=>`<button data-pen="${i}">${esc(p.name)}</button>`).join('')}<button class="alt" data-close="1">Vazgeç</button>`);
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatIn').value.trim();if(!v)return;sock.emit('chat',{text:v});$('#chatIn').value=''};
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(b)sock.emit('chat',{text:b.textContent})};
 $('#myTok').onclick=()=>{sheet(`<h3>Piyonunu değiştir</h3><div class="pawns" id="sp"></div><button class="alt" data-close="1" style="margin-top:12px">Tamam</button>`);drawPicker($('#sp'));$('#sp').onclick=e=>onPick(e,$('#sp'))};
 $('#tblBtn').onclick=()=>sheet(`<h3>Skorlar</h3>${[...S.players].sort((a,b)=>b.shots-a.shots).map(p=>`<div class="row" style="border-color:#0001"><span>${esc(p.name)}</span><b>${p.shots} ${esc(S.unit)}</b></div>`).join('')}<button class="alt" data-close="1" style="margin-top:12px">Kapat</button>`);
 }
